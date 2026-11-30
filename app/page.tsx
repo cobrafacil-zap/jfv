@@ -159,7 +159,7 @@ export default async function Home() {
             fontSize: "0.95rem",
             lineHeight: "1.7",
             color: "rgba(248, 244, 236, 0.6)",
-            marginBottom "24px",
+            marginBottom: "24px",
             textAlign: "center",
           }}>
             Além da Assinatura R$19,90/mês, temos outras opções para quem quer mais acompanhamento:

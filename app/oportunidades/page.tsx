@@ -110,7 +110,7 @@ export default async function OportunidadesPage() {
               }}
               target="_blank"
               rel="noopener noreferrer"
-              href="https://pay.kiwify.com.br/3X8I06c">
+              href="https://pay.kiwify.com.br/5eytqTh">
                 🟥 Assinar JFV por R$19,90/mês
               <span aria-hidden>→</span>
             </a>
@@ -171,7 +171,7 @@ export default async function OportunidadesPage() {
           }}>
             Comece a vender hoje mesmo
           </h2>
-          <p style={{ fontSize: "1.1rem", opacity: 0.9, marginBottom "32px" }}>
+          <p style={{ fontSize: "1.1rem", opacity: 0.9, marginBottom: "32px" }}>
             A Assinatura JFV custa apenas R$19,90/mês e inclui acesso total à comunidade, aulas semanais e conteúdo para vender todos os dias.
           </p>
           <div style={{ display: "flex", gap: "24px", justifyContent: "center", flexWrap: "wrap" }}>

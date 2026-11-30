@@ -41,7 +41,7 @@ export async function middleware(request: NextRequest) {
     path.startsWith("/checkout") ||
     path === "/login"
   ) {
-    return NextResponse.redirect("https://pay.kiwify.com.br/3X8I06c", 307);
+    return NextResponse.redirect("https://pay.kiwify.com.br/5eytqTh", 307);
   }
 
   // Rotas protegidas: /admin/* (exceto /admin/login)

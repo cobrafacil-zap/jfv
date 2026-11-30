@@ -41,51 +41,6 @@ export function Navbar({ content }: { content: NavContent }) {
             </a>
           ))}
           <a
-            href="/oportunidades"
-            target={isExternal("/oportunidades") ? "_blank" : undefined}
-            rel={isExternal("/oportunidades") ? "noopener noreferrer" : undefined}
-            className="ps-nav-cta"
-            onClick={() => setOpen(false)}
-          >
-            Oportunidades JFV
-          </a>
-          <a
-            href="/jfv"
-            target={isExternal("/jfv") ? "_blank" : undefined}
-            rel={isExternal("/jfv") ? "noopener noreferrer" : undefined}
-            className="ps-nav-cta"
-            onClick={() => setOpen(false)}
-          >
-            JFV Jeito Fácil
-          </a>
-          <a
-            href="/lp"
-            target={isExternal("/lp") ? "_blank" : undefined}
-            rel={isExternal("/lp") ? "noopener noreferrer" : undefined}
-            className="ps-nav-cta"
-            onClick={() => setOpen(false)}
-          >
-            LP de Vendas
-          </a>
-          <a
-            href="/vendas2"
-            target={isExternal("/vendas2") ? "_blank" : undefined}
-            rel={isExternal("/vendas2") ? "noopener noreferrer" : undefined}
-            className="ps-nav-cta"
-            onClick={() => setOpen(false)}
-          >
-            Vendas 2
-          </a>
-          <a
-            href="/vendas3"
-            target={isExternal("/vendas3") ? "_blank" : undefined}
-            rel={isExternal("/vendas3") ? "noopener noreferrer" : undefined}
-            className="ps-nav-cta"
-            onClick={() => setOpen(false)}
-          >
-            Vendas 3
-          </a>
-          <a
             href={content.cta.href}
             target={isExternal(content.cta.href) ? "_blank" : undefined}
             rel={isExternal(content.cta.href) ? "noopener noreferrer" : undefined}

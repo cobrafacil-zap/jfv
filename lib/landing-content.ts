@@ -198,7 +198,7 @@ export const defaultContent: LandingContent = {
         price: "R$ 19,90",
         priceSuffix: "/mês",
         buttonLabel: "Assinar agora",
-        href: "https://pay.kiwify.com.br/3X8I06c",
+        href: "https://pay.kiwify.com.br/5eytqTh",
         coverUrl: "/priscila/jfv-assinatura.jpg",
         coverPosition: "50% 50%",
         coverFilter: "none",

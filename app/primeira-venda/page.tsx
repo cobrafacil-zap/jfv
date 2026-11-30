@@ -114,7 +114,7 @@ export default async function PrimeiraVendaPage() {
               }}
               target="_blank"
               rel="noopener noreferrer"
-              href="https://pay.kiwify.com.br/3X8I06c">
+              href="https://pay.kiwify.com.br/5eytqTh">
               Quero Fazer Minha Primeira Venda
             </a>
           </div>
@@ -211,7 +211,7 @@ export default async function PrimeiraVendaPage() {
             }}
             target="_blank"
             rel="noopener noreferrer"
-            href="https://pay.kiwify.com.br/3X8I06c">
+            href="https://pay.kiwify.com.br/5eytqTh">
             Acessar Treinamento
           </a>
         </div>

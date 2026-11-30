@@ -183,7 +183,7 @@ export default async function JFVPage() {
                 }}
                 target="_blank"
                 rel="noopener noreferrer"
-                href="https://pay.kiwify.com.br/3X8I06c">
+                href="https://pay.kiwify.com.br/5eytqTh">
                 Assinar
               </a>
             </div>
@@ -195,7 +195,7 @@ export default async function JFVPage() {
               border: "1px solid rgba(248, 244, 236, 0.1)",
               textAlign: "center",
             }}>
-              <div style={{ fontSize: "2.5rem", marginBottom: "12px", color: "var(--accent)"}>📚</div>
+              <div style={{ fontSize: "2.5rem", marginBottom: "12px", color: "var(--accent)"}}>📚</div>
               <h3 style={{ fontSize: "1.1rem", fontWeight: "700", color: "var(--text-primary)", marginBottom: "8px" }}>Conteúdo Semanal</h3>
               <p style={{ fontSize: "0.9rem", lineHeight: "1.6", color: "rgba(248, 244, 236, 0.74)" }}>
                 Novo material todo semana para você vender no dia seguinte.
@@ -215,7 +215,7 @@ export default async function JFVPage() {
                 }}
                 target="_blank"
                 rel="noopener noreferrer"
-                href="https://pay.kiwify.com.br/3X8I06c">
+                href="https://pay.kiwify.com.br/5eytqTh">
                 Assinar
               </a>
             </div>
@@ -227,7 +227,7 @@ export default async function JFVPage() {
               border: "1px solid rgba(248, 244, 236, 0.1)",
               textAlign: "center",
             }}>
-              <div style={{ fontSize: "2.5rem", marginBottom: "12px", color: "var(--accent)"}>💰</div>
+              <div style={{ fontSize: "2.5rem", marginBottom: "12px", color: "var(--accent)"}}>💰</div>
               <h3 style={{ fontSize: "1.1rem", fontWeight: "700", color: "var(--text-primary)", marginBottom: "8px" }}>Preço Acessível</h3>
               <p style={{ fontSize: "0.9rem", lineHeight: "1.6", color: "rgba(248, 244, 236, 0.74)" }}>
                 Apenas R$19,90/mês — o menor preço do mercado para um método comprovado de vendas.
@@ -247,7 +247,7 @@ export default async function JFVPage() {
                 }}
                 target="_blank"
                 rel="noopener noreferrer"
-                href="https://pay.kiwify.com.br/3X8I06c">
+                href="https://pay.kiwify.com.br/5eytqTh">
                 Assinar
               </a>
             </div>

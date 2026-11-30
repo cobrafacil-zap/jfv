@@ -1,223 +1,425 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { getLandingContent } from "@/lib/landing-content";
-import { Navbar } from "@/components/landing/Navbar";
-import { Footer } from "@/components/landing/Footer";
-import { WhatsAppFloat } from "@/components/landing/WhatsAppFloat";
+import {
+  Play,
+  ChevronDown,
+  CheckCircle2,
+  Lock,
+  ShieldCheck,
+} from "lucide-react";
+import "./vendas3.css";
 
 export const metadata: Metadata = {
-  title: "JFV Estrutura de Vendas | Método Completo",
+  title: "Método JFV — Venda todos os dias com método | Priscila Sinópolis",
   description:
-    "Estrutura completa de vendas do Método JFV. Como vender mais todos os dias com sistema e metodologia comprovada.",
-  keywords: ["jfv", "estrutura de vendas", "metodo jfv", "vender todos os dias", "metodologia"],
+    "O Jeito Fácil de Vender: aulas, lives semanais, comunidade ativa e conteúdo novo toda semana para você vender com processo. Por apenas R$19,90/mês.",
+  keywords: [
+    "metodo jfv",
+    "jeito facil de vender",
+    "assinatura jfv",
+    "vender mais",
+    "priscila sinonpolis",
+    "R$ 19,90",
+  ],
   openGraph: {
-    title: "JFV Estrutura de Vendas | Método Completo",
-    description: "Estrutura completa de vendas do Método JFV. Como vender mais todos os dias com sistema e metodologia comprovada.",
+    title: "Método JFV — Venda todos os dias com método",
+    description:
+      "Aulas, lives semanais, comunidade ativa e conteúdo novo toda semana. Por apenas R$19,90/mês.",
     url: "https://jfv.smdigtal.com/vendas3",
     siteName: "Priscila Sinópolis · Método JFV",
     locale: "pt_BR",
     type: "website",
   },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  robots: { index: true, follow: true },
 };
+
+const CHECKOUT = "https://pay.kiwify.com.br/5eytqTh";
+
+const modulos = [
+  {
+    tag: "Movimento 1",
+    t: "Mentalidade de quem vende",
+    d: "Tudo começa por aqui: superar o medo de vender, assumir postura de vendedor e entender que vender é ajudar a decidir.",
+  },
+  {
+    tag: "Movimento 2",
+    t: "Encontrar quem compra",
+    d: "Como identificar e atrair pessoas dispostas a pagar pelo seu produto ou serviço — sem depender de sorte ou indicação.",
+  },
+  {
+    tag: "Movimento 3",
+    t: "Abordagem que abre portas",
+    d: "Scripts e modelos de conversa para o WhatsApp, telefone ou presencial. Você nunca mais trava na primeira mensagem.",
+  },
+  {
+    tag: "Movimento 4",
+    t: "Despertar o interesse",
+    d: "Como posicionar a sua oferta e conduzir a conversa para que o cliente veja valor — antes de falar de preço.",
+  },
+  {
+    tag: "Movimento 5",
+    t: "Fechar sem parecer insistente",
+    d: "Técnicas de fechamento e negociação para levar o cliente à decisão com clareza, sem pressão e sem desespero.",
+  },
+  {
+    tag: "Movimento 6",
+    t: "Vender todo dia",
+    d: "Rotina, follow-up e recorrência: o que fazer para não depender de meses bons e manter vendas constantes.",
+  },
+];
+
+const prints = [
+  {
+    name: "Camila Ferreira",
+    role: "Consultora autônoma",
+    text: "Em três meses meu faturamento dobrou e o trabalho caiu pela metade. O método me mostrou quem abordar e quando insistir.",
+    result: "Faturamento 2x em 90 dias",
+    photo: "/priscila/depoimentos/d1.jpg",
+  },
+  {
+    name: "Juliana Prado",
+    role: "Prestadora de serviços",
+    text: "Eu tinha vergonha de vender. Hoje negocio com clareza e sem me sentir invasiva. Fecho mais e durmo melhor.",
+    result: "Agenda cheia em 60 dias",
+    photo: "/priscila/depoimentos/d4.jpg",
+  },
+  {
+    name: "Larissa Nunes",
+    role: "Sócia, agência",
+    text: "O follow-up mudou tudo. Eu perdia venda porque desistia no primeiro não. Fecho o que antes estava praticamente perdido.",
+    result: "Recuperação de leads frios",
+    photo: "/priscila/depoimentos/d6.jpg",
+  },
+  {
+    name: "Bruno Tavares",
+    role: "Fundador, empresa B2B",
+    text: "Vender virou processo, não improviso. Tenho script, cadência e números. Mudou a cultura comercial inteira.",
+    result: "Conversão +40% em 30 dias",
+    photo: "/priscila/depoimentos/d3.jpg",
+  },
+];
+
+const inclui = [
+  "Acesso imediato às aulas do Método JFV",
+  "Lives semanais com a Priscila Sinópolis",
+  "Comunidade ativa + conteúdo novo toda semana",
+];
+
+const faq = [
+  {
+    q: "Preciso ter experiência com vendas?",
+    a: "Não. O Método JFV foi desenhado para funcionar do zero ao avançado. Você começa pela mentalidade e segue pelos seis movimentos, independente do seu ponto de partida.",
+  },
+  {
+    q: "Como funciona a assinatura?",
+    a: "Você paga R$ 19,90 por mês e tem acesso a aulas, lives com a Priscila, comunidade ativa e conteúdos semanais. Pode cancelar quando quiser — sem fidelidade.",
+  },
+  {
+    q: "Funciona para o meu segmento?",
+    a: "Sim. O método ensina o processo de vendas, não um produto específico. Funciona para serviços, varejo, imóveis, infoprodutos, B2B, consultorias e tecnologia.",
+  },
+  {
+    q: "Em quanto tempo vejo resultado?",
+    a: "As primeiras mudanças de abordagem aparecem nas primeiras semanas. Resultados consistentes costumam aparecer entre 30 e 90 dias, dependendo da aplicação.",
+  },
+  {
+    q: "Quero mais acompanhamento, existe essa opção?",
+    a: "Sim. Além da assinatura, existem o Do Zero aos 10k (mentoria individual) e a Aceleração Comercial (para empresas). Fale com a equipe pelo WhatsApp.",
+  },
+];
 
 export default async function Vendas3Page() {
   const c = await getLandingContent();
 
   return (
-    <main className="ps-landing">
-      <Navbar content={c.nav} />
+    <main className="v3">
+      {/* ============================ HERO ============================ */}
+      <section className="v3-hero">
+        <div className="v3-wrap">
+          <span className="v3-pill">
+            <Play /> Método JFV · Jeito Fácil de Vender
+          </span>
 
-      {/* Full sales structure hero */}
-      <section className="ps-apresentacao" style={{
-        background: "var(--bg-primary)",
-        padding: "clamp(80px, 16vh, 160px) 24px clamp(40px, 10vw, 100px)",
-        minHeight: "auto",
-        position: "relative",
-      }}>
-        <div style={{
-          maxWidth: 760,
-          margin: "0 auto",
-          textAlign: "center",
-          color: "var(--text-primary)",
-        }}>
-          <div style={{
-            marginBottom: "16px",
-            borderBottom: "1px solid rgba(248, 244, 236, 0.12)",
-            paddingBottom: "16px",
-          }}>
-            <span style={{
-              fontFamily: "var(--font-label)",
-              fontSize: "0.62rem",
-              fontWeight: "700",
-              letterSpacing: "0.22em",
-              textTransform: "uppercase",
-              color: "var(--accent)",
-              display: "inline-block",
-            }}>
-              JFV
-            </span>
-          </div>
-
-          <h1 style={{
-            fontFamily: "var(--font-display)",
-            fontWeight: "700",
-            fontSize: "clamp(2rem, 5vw, 3.2rem)",
-            lineHeight: "1.15",
-            color: "var(--text-primary)",
-            margin: "24px 0 20px",
-            letterSpacing: "-0.02em",
-          }}>
-            Vender Mais com Sistema
+          <h1 className="v3-h1">
+            Como eu transformei <span className="v3-underline">+7 anos de vendas</span> em um
+            método que <span className="v3-hl">qualquer pessoa pode aplicar</span>
           </h1>
 
-          <p style={{
-            fontSize: "clamp(1rem, 2vw, 1.2rem)",
-            lineHeight: "1.5",
-            color: "rgba(248, 244, 236, 0.74)",
-            margin: "0 0 36px",
-            maxWidth: "540px",
-            marginLeft: "auto",
-            marginRight: "auto",
-          }}>
-            Sistema completo para vender todos os dias. Do prospect inicial ao fechamento. Método JFV comprovado com +500 clientes.
+          <p className="v3-p">
+            Leia com atenção: em poucos minutos você vai entender como vender todos os dias com
+            processo — <strong>sem improviso, sem depender de sorte</strong> — por menos de R$0,70
+            por dia.
           </p>
 
-          {/* Sales methodology overview */}
-          <div style={{
-            display: "flex",
-            flexDirection: "column",
-            gap: "16px",
-            marginBottom: "32px",
-          }}>
-            <a
-              style={{
-                display: "inline-block",
-                padding: "18px 40px",
-                fontSize: "1.05rem",
-                fontWeight: "600",
-                background: "var(--accent)",
-                color: "var(--accent-contrast)",
-                borderRadius: "999px",
-                textTransform: "uppercase",
-                letterSpacing: "0.06em",
-                textDecoration: "none",
-              }}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              🟥 Assinar JFV - R$19,90/mês
-              <span aria-hidden>→</span>
-            </a>
-            <a
-              style={{
-                display: "inline-block",
-                padding: "18px 40px",
-                fontSize: "1.05rem",
-                fontWeight: "600",
-                background: "transparent",
-                color: "var(--accent)",
-                border: "2px solid var(--accent)",
-                borderRadius: "999px",
-                textTransform: "uppercase",
-                letterSpacing: "0.06em",
-                textDecoration: "none",
-              }}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Conhecer Metodologia
-            </a>
+          {/* Bloco visual no lugar do VSL (vídeo indisponível) */}
+          <div className="v3-video">
+            <img
+              src="/priscila/palestra-bg.jpg"
+              alt="Priscila Sinópolis apresentando o Método JFV"
+            />
+            <div className="v3-video-play">
+              <span>
+                <Play />
+              </span>
+            </div>
+            <p className="v3-video-caption">
+              Priscila Sinópolis · criadora do Método JFV · +500 clientes atendidos
+            </p>
+          </div>
+          <p className="v3-small" style={{ marginTop: 14 }}>
+            Pode rolar a página. Vale cada linha.
+          </p>
+
+          {/* Setas animadas */}
+          <div className="v3-arrows" aria-hidden>
+            <ChevronDown />
+            <ChevronDown />
+            <ChevronDown />
           </div>
 
-          {/* Key pillars */}
-          <div style={{
-            background: "rgba(24, 19, 14, 0.78)",
-            borderRadius: "16px",
-            border: "1px solid rgba(248, 244, 236, 0.1)",
-            padding: "24px",
-            marginTop: "24px",
-          }}>
-            <p style={{ fontSize: "0.66rem", fontWeight: "600", letterSpacing: "0.1em", textTransform: "uppercase", color: "rgba(248, 244, 236, 0.58)", marginBottom: "12px" }}>Pilares do Sistema</p>
-            <div style={{ display: "grid", gap: "8px" }}>
-              <p style={{ fontSize: "0.55rem", color: "rgba(248, 244, 236, 0.5)" }}>Prospecção ativa</p>
-              <p style={{ fontSize: "0.55rem", color: "rgba(248, 244, 236, 0.5)" }}>Conversão sistemática</p>
-              <p style={{ fontSize: "0.55rem", color: "rgba(248, 244, 236, 0.5)" }}>Retenção de cliente</p>
-              <p style={{ fontSize: "0.55rem", color: "rgba(248, 244, 236, 0.5)" }}>Análise de dados</p>
-            </div>
+          <div className="v3-cta">
+            <a className="v3-btn" href={CHECKOUT} target="_blank" rel="noopener noreferrer">
+              Quero o Método JFV agora
+            </a>
+            <p className="v3-btn-note">Acesso imediato</p>
           </div>
         </div>
       </section>
 
-      {/* Complete methodology section */}
-      <section style={{
-        padding: "clamp(40px, 15vw, 100px) 24px",
-        background: "var(--bg-primary)",
-      }}>
-        <div style={{ maxWidth: 760, margin: "0 auto" }}>
-          <h2 style={{
-            fontFamily: "var(--font-display)",
-            fontWeight: "700",
-            fontSize: "clamp(1.5rem, 3vw, 1.8rem)",
-            color: "var(--text-primary)",
-            marginBottom: "24px",
-            textAlign: "center",
-          }}>
-            Metodologia JFV Completa
+      {/* ============================ DOR / OBJEÇÃO ============================ */}
+      <section className="v3-section">
+        <div className="v3-wrap" style={{ maxWidth: 720, textAlign: "center" }}>
+          <h2 className="v3-h2">
+            Você não precisa <span className="v3-hl">ter talento</span>, bater de porta em porta
+            nem fazer aquele discurso constrangedor
           </h2>
-          <p style={{
-            fontSize: "0.9rem",
-            lineHeight: "1.7",
-            color: "rgba(248, 244, 236, 0.6)",
-            marginBottom "20px",
-            textAlign: "center",
-          }}>
-            O Método JFV foi desenvolvido ao longo de 7+ anos e +500 clientes atendidos. Nossa estrutura comprovada funciona para qualquer segmento.
+          <p className="v3-p">
+            O que separa quem vende todo dia de quem vive no improviso não é sorte nem carisma. É
+            um <strong>método replicável</strong> — um processo com passos que qualquer pessoa
+            consegue seguir, mesmo começando do zero.
           </p>
-          <div style={{ display: "grid", gap: "16px" }}>
-            <div style={{
-              padding: "16px",
-              background: "rgba(24 19 14, 0.78)",
-              borderRadius: "10px",
-              border: "1px solid rgba(248, 244, 236, 0.1)",
-            }}>
-              <h3 style={{ fontSize: "0.85rem", fontWeight: "600", color: "var(--accent)", marginBottom: "6px" }}>7 Etapas Fundamentais</h3>
-              <p style={{ fontSize: "0.7rem", lineHeight: "1.5", color: "rgba(248, 244, 236, 0.7)" }}>
-                Do prospect ao cliente fiel, cada etapa é essencial.
-              </p>
-            </div>
-
-            <div style={{
-              padding: "16px",
-              background: "rgba(24 19 14, 0.78)",
-              borderRadius: "10px",
-              border: "1px solid rgba(248, 244, 236, 0.1)",
-            }}>
-              <h3 style={{ fontSize: "0.85rem", fontWeight: "600", color: "var(--accent)", marginBottom: "6px" }}>Suporte Contínuo</h3>
-              <p style={{ fontSize: "0.7rem", lineHeight: "1.5", color: "rgba(248, 244, 236, 0.7)" }}>
-                Acompanhamento e atualização constante do método.
-              </p>
-            </div>
-
-            <div style={{
-              padding: "16px",
-              background: "rgba(24 19 14, 0.78)",
-              borderRadius: "10px",
-              border: "1px solid rgba(248, 244, 236, 0.1)",
-            }}>
-              <h3 style={{ fontSize: "0.85rem", fontWeight: "600", color: "var(--accent)", marginBottom: "6px" }}>Comunidade Ativa</h3>
-              <p style={{ fontSize: "0.7rem", lineHeight: "1.5", color: "rgba(248, 244, 236, 0.7)" }}>
-                Rede de empreendedores vendendo todos os dias.
-              </p>
-            </div>
+          <div className="v3-cta" style={{ marginTop: 38 }}>
+            <a className="v3-btn" href={CHECKOUT} target="_blank" rel="noopener noreferrer">
+              Quero começar agora por R$19,90
+            </a>
+            <p className="v3-btn-note">Acesso imediato</p>
           </div>
         </div>
       </section>
 
-      <Footer content={c.footer} />
-      <WhatsAppFloat />
+      {/* ============================ MÓDULOS ============================ */}
+      <section className="v3-section v3-section--alt">
+        <div className="v3-wrap">
+          <div className="v3-section-head">
+            <h2 className="v3-h2">
+              No JFV você aprende <span className="v3-hl">o que realmente funciona</span>
+            </h2>
+            <p className="v3-p">
+              São aulas práticas, direto ao ponto, mostrando tudo na tela. Seis movimentos que
+              transformam vendas em algo simples e aplicável à sua realidade.
+            </p>
+          </div>
+
+          <div className="v3-carousel">
+            {modulos.map((m) => (
+              <div className="v3-module" key={m.tag}>
+                <span className="v3-module-tag">{m.tag}</span>
+                <h3>{m.t}</h3>
+                <p>{m.d}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="v3-cta" style={{ marginTop: 34 }}>
+            <a className="v3-btn" href={CHECKOUT} target="_blank" rel="noopener noreferrer">
+              Quero o Método JFV agora
+            </a>
+            <p className="v3-btn-note">Acesso imediato</p>
+          </div>
+        </div>
+      </section>
+
+      {/* ============================ ANCORAGEM DE PREÇO ============================ */}
+      <section className="v3-anchor">
+        <div className="v3-wrap">
+          <h2 className="v3-h2" style={{ maxWidth: 640, margin: "0 auto 18px" }}>
+            Eu poderia cobrar muito mais por isso —{" "}
+            <span className="v3-hl">e já cobrei</span>
+          </h2>
+          <p className="v3-p" style={{ maxWidth: 620, margin: "0 auto 30px" }}>
+            Um acompanhamento individual comigo tem outro investimento. A Aceleração Comercial para
+            empresas também. Mas eu queria que o método chegasse em quem está começando — por isso
+            a assinatura custa o preço de um cafezinho por dia.
+          </p>
+
+          <p className="v3-price-old">R$ 297</p>
+          <p className="v3-price-label">Por apenas</p>
+          <p className="v3-price-big">
+            R$19,90<span>/mês</span>
+          </p>
+          <p className="v3-price-sub">Cancele quando quiser · sem fidelidade</p>
+
+          <div className="v3-cta">
+            <a className="v3-btn" href={CHECKOUT} target="_blank" rel="noopener noreferrer">
+              Quero pagar só R$19,90 por mês
+            </a>
+            <p className="v3-btn-note">Acesso imediato</p>
+          </div>
+        </div>
+      </section>
+
+      {/* ============================ DEPOIMENTOS ============================ */}
+      <section className="v3-section v3-section--alt">
+        <div className="v3-wrap">
+          <div className="v3-section-head">
+            <h2 className="v3-h2">
+              Olha só o que <span className="v3-hl">quem aplica está falando</span>
+            </h2>
+            <p className="v3-p">Arraste para ver mais depoimentos →</p>
+          </div>
+
+          <div className="v3-prints">
+            {prints.map((p) => (
+              <figure className="v3-print" key={p.name}>
+                <div className="v3-print-head">
+                  <img src={p.photo} alt={p.name} loading="lazy" />
+                  <div>
+                    <strong>{p.name}</strong>
+                    <span>{p.role}</span>
+                  </div>
+                </div>
+                <div className="v3-bubble">{p.text}</div>
+                <figcaption className="v3-result">
+                  <CheckCircle2 /> {p.result}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ============================ OFERTA ============================ */}
+      <section className="v3-section">
+        <div className="v3-wrap">
+          <div className="v3-offer">
+            <span className="v3-offer-tag">Assinatura JFV</span>
+            <h2>
+              Tudo o que você precisa para vender com método — por R$19,90/mês
+            </h2>
+            <p className="v3-price-sub">ou o equivalente a menos de R$0,70 por dia</p>
+
+            <ul className="v3-offer-list">
+              {inclui.map((item) => (
+                <li key={item}>
+                  <CheckCircle2 />
+                  {item}
+                </li>
+              ))}
+            </ul>
+
+            <a className="v3-btn" href={CHECKOUT} target="_blank" rel="noopener noreferrer">
+              Garantir meu acesso agora
+            </a>
+            <p className="v3-btn-note">Acesso imediato</p>
+            <span className="v3-secure">
+              <Lock /> Compra segura · Pagamento via Kiwify
+            </span>
+          </div>
+        </div>
+      </section>
+
+      {/* ============================ GARANTIA ============================ */}
+      <section className="v3-guarantee">
+        <div className="v3-wrap">
+          <span className="v3-pill">
+            <ShieldCheck /> Risco zero
+          </span>
+          <h2>
+            <span className="v3-hl">O risco é todo meu.</span> Se não for para você, cancele
+            quando quiser.
+          </h2>
+          <p className="v3-p" style={{ maxWidth: 600, margin: "0 auto" }}>
+            Entra, assiste tudo, aplica. Se sentir que o JFV não é para você, é só cancelar a
+            assinatura — sem contrato longo, sem multa, sem climão.
+          </p>
+        </div>
+      </section>
+
+      {/* ============================ FAQ ============================ */}
+      <section className="v3-section v3-section--alt">
+        <div className="v3-wrap">
+          <div className="v3-section-head">
+            <h2 className="v3-h2">Perguntas que todo mundo faz</h2>
+          </div>
+
+          <div className="v3-faq">
+            {faq.map((f) => (
+              <details key={f.q}>
+                <summary>{f.q}</summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ============================ FECHAMENTO ============================ */}
+      <section className="v3-hero" style={{ paddingTop: 80, paddingBottom: 110 }}>
+        <div className="v3-wrap">
+          <h2 className="v3-h2" style={{ maxWidth: 680, margin: "0 auto 18px" }}>
+            Daqui a 30 dias você pode estar <span className="v3-hl">vendendo com método</span> —
+            ou na mesma tela de hoje
+          </h2>
+          <p className="v3-p" style={{ maxWidth: 600, margin: "0 auto 34px" }}>
+            Eu comecei exatamente de onde você está agora. A diferença foi dar o primeiro passo.
+          </p>
+          <div className="v3-cta">
+            <a className="v3-btn" href={CHECKOUT} target="_blank" rel="noopener noreferrer">
+              Quero o Método JFV agora
+            </a>
+            <p className="v3-btn-note">Acesso imediato · Cancele quando quiser</p>
+          </div>
+
+          <p className="v3-small" style={{ marginTop: 40 }}>
+            Quer mais acompanhamento? Conheça o{" "}
+            <Link href="/aplicacao">Do Zero aos 10k</Link> ou a{" "}
+            <Link href="/aceleracao">Aceleração Comercial</Link>.
+          </p>
+        </div>
+      </section>
+
+      <footer className="v3-footer">
+        <div className="v3-wrap">
+          <p>
+            {c.footer.brand} · {c.footer.method}
+          </p>
+          <p>
+            <a href="https://wa.me/5543996820296" target="_blank" rel="noopener noreferrer">
+              WhatsApp
+            </a>
+            <a
+              href="https://www.instagram.com/priscila_jeito_facil_de_vender/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Instagram
+            </a>
+          </p>
+          <p style={{ fontSize: "0.75rem", maxWidth: 640, margin: "12px auto 0" }}>
+            Este produto não garante resultados. Os depoimentos refletem experiências individuais —
+            seus resultados dependem de dedicação, constância e aplicação do método.
+          </p>
+          <p>{c.footer.copyright}</p>
+        </div>
+      </footer>
+
+      {/* Barra fixa mobile */}
+      <div className="v3-sticky">
+        <a className="v3-btn" href={CHECKOUT} target="_blank" rel="noopener noreferrer">
+          Assinar por R$19,90/mês
+        </a>
+      </div>
     </main>
   );
 }
