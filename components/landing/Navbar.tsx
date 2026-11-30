@@ -50,6 +50,15 @@ export function Navbar({ content }: { content: NavContent }) {
             Oportunidades JFV
           </a>
           <a
+            href="/jfv"
+            target={isExternal("/jfv") ? "_blank" : undefined}
+            rel={isExternal("/jfv") ? "noopener noreferrer" : undefined}
+            className="ps-nav-cta"
+            onClick={() => setOpen(false)}
+          >
+            JFV Jeito Fácil
+          </a>
+          <a
             href={content.cta.href}
             target={isExternal(content.cta.href) ? "_blank" : undefined}
             rel={isExternal(content.cta.href) ? "noopener noreferrer" : undefined}
