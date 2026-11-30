@@ -12,9 +12,9 @@
   --v3-card-line: rgba(255, 255, 255, 0.08);
   --v3-text: #f4f6fa;
   --v3-muted: #8b95a5;
-  --v3-blue: #2b56f5;
-  --v3-blue-soft: #5b82ff;
-  --v3-blue-deep: #1b3ad4;
+  --v3-blue: #da7a48;
+  --v3-blue-soft: #e88e58;
+  --v3-blue-deep: #b45022;
 
   background: var(--v3-bg);
   color: var(--v3-text);
@@ -22,7 +22,7 @@
   overflow-x: clip;
 }
 
-.v3 ::selection { background: rgba(43, 86, 245, 0.45); }
+.v3 ::selection { background: rgba(218, 122, 72, 0.45); }
 
 .v3-wrap {
   max-width: 1020px;
@@ -37,8 +37,8 @@
   gap: 9px;
   padding: 11px 22px;
   border-radius: 999px;
-  border: 1px dashed rgba(91, 130, 255, 0.55);
-  background: rgba(43, 86, 245, 0.08);
+  border: 1px dashed rgba(232, 142, 88, 0.55);
+  background: rgba(218, 122, 72, 0.08);
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 0.74rem;
@@ -138,16 +138,16 @@
   text-transform: uppercase;
   text-decoration: none;
   box-shadow:
-    0 16px 46px rgba(43, 86, 245, 0.45),
-    0 0 90px rgba(43, 86, 245, 0.22);
+    0 16px 46px rgba(218, 122, 72, 0.45),
+    0 0 90px rgba(218, 122, 72, 0.22);
   transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
 }
 .v3-btn:hover {
   transform: translateY(-2px);
   filter: brightness(1.07);
   box-shadow:
-    0 22px 60px rgba(43, 86, 245, 0.55),
-    0 0 130px rgba(43, 86, 245, 0.32);
+    0 22px 60px rgba(218, 122, 72, 0.55),
+    0 0 130px rgba(218, 122, 72, 0.32);
 }
 .v3-btn-note {
   margin-top: 13px;
@@ -166,7 +166,7 @@
   padding: clamp(72px, 10vh, 118px) 0 clamp(48px, 7vh, 80px);
   text-align: center;
   background:
-    radial-gradient(850px 380px at 50% -6%, rgba(43, 86, 245, 0.16), transparent 62%);
+    radial-gradient(850px 380px at 50% -6%, rgba(218, 122, 72, 0.16), transparent 62%);
 }
 .v3-hero .v3-p {
   max-width: 640px;
@@ -182,9 +182,9 @@
   overflow: hidden;
   border: 1px solid var(--v3-card-line);
   box-shadow:
-    0 0 0 1px rgba(43, 86, 245, 0.18),
+    0 0 0 1px rgba(218, 122, 72, 0.18),
     0 30px 90px rgba(0, 0, 0, 0.6),
-    0 0 120px rgba(43, 86, 245, 0.14);
+    0 0 120px rgba(218, 122, 72, 0.14);
 }
 .v3-video img {
   display: block;
@@ -271,7 +271,7 @@
   display: inline-block;
   padding: 5px 11px;
   border-radius: 8px;
-  background: rgba(43, 86, 245, 0.16);
+  background: rgba(218, 122, 72, 0.16);
   color: var(--v3-blue-soft);
   font-family: var(--font-display);
   font-weight: 700;
@@ -298,7 +298,7 @@
   text-align: center;
   padding: clamp(72px, 10vw, 116px) 0;
   background:
-    radial-gradient(800px 420px at 50% 20%, rgba(43, 86, 245, 0.14), transparent 62%);
+    radial-gradient(800px 420px at 50% 20%, rgba(218, 122, 72, 0.14), transparent 62%);
 }
 .v3-price-old {
   font-family: var(--font-display);
@@ -371,8 +371,8 @@
 .v3-bubble {
   padding: 14px 16px;
   border-radius: 14px;
-  background: rgba(43, 86, 245, 0.12);
-  border: 1px solid rgba(91, 130, 255, 0.2);
+  background: rgba(218, 122, 72, 0.12);
+  border: 1px solid rgba(232, 142, 88, 0.2);
   font-size: 0.92rem;
   line-height: 1.62;
   color: var(--v3-text);
@@ -401,18 +401,18 @@
   padding: clamp(32px, 5vw, 48px);
   border-radius: 24px;
   background: var(--v3-card);
-  border: 1px solid rgba(91, 130, 255, 0.3);
+  border: 1px solid rgba(232, 142, 88, 0.3);
   box-shadow:
-    0 0 0 1px rgba(43, 86, 245, 0.12),
+    0 0 0 1px rgba(218, 122, 72, 0.12),
     0 30px 90px rgba(0, 0, 0, 0.55),
-    0 0 110px rgba(43, 86, 245, 0.12);
+    0 0 110px rgba(218, 122, 72, 0.12);
   text-align: center;
 }
 .v3-offer-tag {
   display: inline-block;
   padding: 8px 16px;
   border-radius: 999px;
-  background: rgba(43, 86, 245, 0.18);
+  background: rgba(218, 122, 72, 0.18);
   color: var(--v3-blue-soft);
   font-family: var(--font-display);
   font-weight: 700;

@@ -399,11 +399,11 @@ export default async function Vendas2Page() {
 
           <p className="v2-p" style={{ marginTop: 44, fontSize: "0.95rem" }}>
             Quer acompanhamento próximo? Conheça o{" "}
-            <Link href="/aplicacao" style={{ color: "#7ea6f5" }}>
+            <Link href="/aplicacao" style={{ color: "#e88e58" }}>
               Do Zero aos 10k
             </Link>{" "}
             ou a{" "}
-            <Link href="/aceleracao" style={{ color: "#7ea6f5" }}>
+            <Link href="/aceleracao" style={{ color: "#e88e58" }}>
               Aceleração Comercial
             </Link>
             .

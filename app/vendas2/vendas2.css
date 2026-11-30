@@ -9,12 +9,12 @@
   --v2-bg: #05070c;
   --v2-bg-soft: #0a0e17;
   --v2-card: #0d1220;
-  --v2-card-line: rgba(122, 162, 247, 0.14);
+  --v2-card-line: rgba(218, 122, 72, 0.14);
   --v2-text: #f2f5fb;
   --v2-muted: #97a3b8;
-  --v2-blue: #3b6fe0;
-  --v2-blue-light: #7ea6f5;
-  --v2-blue-deep: #1d47b8;
+  --v2-blue: #da7a48;
+  --v2-blue-light: #e88e58;
+  --v2-blue-deep: #b45022;
   --v2-green: #34d399;
 
   background: var(--v2-bg);
@@ -23,7 +23,7 @@
   overflow-x: clip;
 }
 
-.v2 ::selection { background: rgba(59, 111, 224, 0.45); }
+.v2 ::selection { background: rgba(218, 122, 72, 0.45); }
 
 .v2-wrap {
   max-width: 1080px;
@@ -100,20 +100,20 @@
   letter-spacing: 0.02em;
   text-transform: uppercase;
   text-decoration: none;
-  border: 1px solid rgba(126, 166, 245, 0.5);
+  border: 1px solid rgba(232, 142, 88, 0.5);
   box-shadow:
-    0 0 0 1px rgba(59, 111, 224, 0.25),
-    0 14px 44px rgba(59, 111, 224, 0.45),
-    0 0 80px rgba(59, 111, 224, 0.25);
+    0 0 0 1px rgba(218, 122, 72, 0.25),
+    0 14px 44px rgba(218, 122, 72, 0.45),
+    0 0 80px rgba(218, 122, 72, 0.25);
   transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
 }
 .v2-btn:hover {
   transform: translateY(-2px);
   filter: brightness(1.08);
   box-shadow:
-    0 0 0 1px rgba(59, 111, 224, 0.35),
-    0 20px 56px rgba(59, 111, 224, 0.55),
-    0 0 110px rgba(59, 111, 224, 0.35);
+    0 0 0 1px rgba(218, 122, 72, 0.35),
+    0 20px 56px rgba(218, 122, 72, 0.55),
+    0 0 110px rgba(218, 122, 72, 0.35);
 }
 .v2-btn .v2-btn-arrow {
   flex: none;
@@ -162,8 +162,8 @@
   position: relative;
   padding: clamp(84px, 11vh, 128px) 0 clamp(56px, 8vh, 88px);
   background:
-    radial-gradient(900px 420px at 78% 12%, rgba(59, 111, 224, 0.22), transparent 62%),
-    radial-gradient(700px 500px at 10% 90%, rgba(29, 71, 184, 0.16), transparent 60%);
+    radial-gradient(900px 420px at 78% 12%, rgba(218, 122, 72, 0.22), transparent 62%),
+    radial-gradient(700px 500px at 10% 90%, rgba(180, 80, 34, 0.16), transparent 60%);
 }
 .v2-hero-grid {
   display: grid;
@@ -317,7 +317,7 @@
 .v2-bubble {
   padding: 13px 15px;
   border-radius: 14px;
-  background: rgba(122, 162, 247, 0.1);
+  background: rgba(218, 122, 72, 0.1);
   border: 1px solid var(--v2-card-line);
   font-size: 0.9rem;
   line-height: 1.6;
@@ -382,7 +382,7 @@
   text-align: center;
   padding: clamp(72px, 10vw, 120px) 0;
   background:
-    radial-gradient(900px 460px at 50% 0%, rgba(59, 111, 224, 0.2), transparent 65%),
+    radial-gradient(900px 460px at 50% 0%, rgba(218, 122, 72, 0.2), transparent 65%),
     var(--v2-bg-soft);
 }
 .v2-guarantee h2 {
@@ -406,8 +406,8 @@
   gap: 10px;
   padding: 13px 24px;
   border-radius: 999px;
-  background: rgba(59, 111, 224, 0.14);
-  border: 1px solid rgba(126, 166, 245, 0.45);
+  background: rgba(218, 122, 72, 0.14);
+  border: 1px solid rgba(232, 142, 88, 0.45);
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 0.95rem;
