@@ -57,7 +57,9 @@ export function JfiADemo() {
 
   return (
     <div className="jfi-block">
-      <div className="jfi-card">
+      <div className="jfi-card jfi-card--ia">
+        <div className="jfi-orb jfi-orb--a" aria-hidden />
+        <div className="jfi-orb jfi-orb--b" aria-hidden />
         <span className="jfi-eyebrow">Conheça o JFI.A</span>
         <h2 className="jfi-title">
           Sua parceira de vendas e gestão que não dorme nunca
@@ -70,6 +72,17 @@ export function JfiADemo() {
         </p>
 
         <div className="jfi-chat" aria-live="polite">
+          <div className="jfi-chat-head">
+            <span className="jfi-avatar">IA</span>
+            <div className="jfi-chat-id">
+              <strong>JFI.A</strong>
+              <small>
+                <i className="jfi-online" /> online agora · disponível 24h
+              </small>
+            </div>
+            <span className="jfi-chat-tag">IA de vendas</span>
+          </div>
+
           {msgs.length === 0 && !digitando && (
             <div className="jfi-chat-row">
               <div className="jfi-bubble--bot jfi-bubble">
@@ -143,18 +156,6 @@ const ferramentas = [
       "Funil visual com as etapas da sua venda",
       "Lembrete de follow-up pra ninguém ficar pra trás",
       "Histórico de cada conversa em um lugar só",
-    ],
-  },
-  {
-    id: "kpis",
-    nome: "Organização de KPIs",
-    titulo: "Seus números pessoais, organizados sem esforço",
-    texto:
-      "Eu prego que vender é processo, e processo se mede. Aqui você acompanha os seus próprios indicadores e vê onde está acertando e onde precisa ajustar.",
-    itens: [
-      "Acompanhe contatos, propostas e fechamentos",
-      "Taxa de conversão calculada pra você",
-      "Visão do mês pra saber onde focar amanhã",
     ],
   },
   {
@@ -238,32 +239,6 @@ export function KitFerramentas() {
                 <div className="jfi-pipe-col">
                   Fechado
                   <div className="jfi-pipe-card">Camila · aprovado</div>
-                </div>
-              </div>
-            )}
-
-            {ferramenta.id === "kpis" && (
-              <div className="jfi-goal">
-                <div className="jfi-goal-row">
-                  <span>Contatos feitos</span>
-                  <strong>42 de 60</strong>
-                </div>
-                <div className="jfi-goal-bar">
-                  <div className="jfi-goal-fill" style={{ width: "70%" }} />
-                </div>
-                <div className="jfi-goal-row" style={{ marginTop: 14 }}>
-                  <span>Propostas enviadas</span>
-                  <strong>11 de 15</strong>
-                </div>
-                <div className="jfi-goal-bar">
-                  <div className="jfi-goal-fill" style={{ width: "73%" }} />
-                </div>
-                <div className="jfi-goal-row" style={{ marginTop: 14 }}>
-                  <span>Taxa de conversão</span>
-                  <strong>18%</strong>
-                </div>
-                <div className="jfi-goal-bar">
-                  <div className="jfi-goal-fill" style={{ width: "62%" }} />
                 </div>
               </div>
             )}

@@ -620,3 +620,189 @@
     gap: 10px;
   }
 }
+
+/* ---------- Visual tecnológico da seção do JFI.A ---------- */
+
+.jfi-card--ia {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(900px 320px at 85% -10%, rgba(232, 142, 88, 0.18), transparent 60%),
+    linear-gradient(165deg, #20140f 0%, #150e0a 55%, #120c09 100%);
+  border: 1px solid rgba(232, 142, 88, 0.32);
+  box-shadow:
+    0 30px 90px rgba(232, 142, 88, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.jfi-card--ia > *:not(.jfi-orb) {
+  position: relative;
+  z-index: 1;
+}
+
+.jfi-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.jfi-orb--a {
+  width: 320px;
+  height: 320px;
+  top: -140px;
+  right: -90px;
+  background: rgba(232, 142, 88, 0.32);
+  animation: jfi-float 9s ease-in-out infinite;
+}
+
+.jfi-orb--b {
+  width: 240px;
+  height: 240px;
+  bottom: -110px;
+  left: -80px;
+  background: rgba(246, 185, 141, 0.16);
+  animation: jfi-float 11s ease-in-out infinite reverse;
+}
+
+@keyframes jfi-float {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(18px) scale(1.06);
+  }
+}
+
+.jfi-chat-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(232, 142, 88, 0.22);
+  backdrop-filter: blur(8px);
+}
+
+.jfi-avatar {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #f0a268, #e88e58 55%, #d9743f);
+  color: #241407;
+  font-weight: 900;
+  font-size: 0.95rem;
+  letter-spacing: 0.03em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 0 0 3px rgba(232, 142, 88, 0.18),
+    0 8px 22px rgba(232, 142, 88, 0.35);
+}
+
+.jfi-chat-id {
+  flex: 1;
+  min-width: 0;
+}
+
+.jfi-chat-id strong {
+  display: block;
+  color: #fff;
+  font-size: 0.98rem;
+  line-height: 1.2;
+}
+
+.jfi-chat-id small {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #c8b6a9;
+  font-size: 0.76rem;
+  margin-top: 3px;
+}
+
+.jfi-online {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #5ad07a;
+  display: inline-block;
+  animation: jfi-pulse 1.9s infinite;
+}
+
+@keyframes jfi-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(90, 208, 122, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 9px rgba(90, 208, 122, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(90, 208, 122, 0);
+  }
+}
+
+.jfi-chat-tag {
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f0c2a2;
+  border: 1px solid rgba(232, 142, 88, 0.4);
+  border-radius: 999px;
+  padding: 6px 11px;
+  white-space: nowrap;
+}
+
+.jfi-card--ia .jfi-chat {
+  background: linear-gradient(180deg, #100b08 0%, #140e0a 100%);
+  border-color: rgba(232, 142, 88, 0.26);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 18px 50px rgba(0, 0, 0, 0.35);
+}
+
+.jfi-card--ia .jfi-bubble--bot {
+  background: linear-gradient(
+    180deg,
+    rgba(232, 142, 88, 0.16),
+    rgba(232, 142, 88, 0.07)
+  );
+  border: 1px solid rgba(232, 142, 88, 0.32);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.jfi-card--ia .jfi-bubble--user {
+  box-shadow: 0 10px 26px rgba(232, 142, 88, 0.3);
+}
+
+.jfi-card--ia .jfi-chip {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(6px);
+}
+
+.jfi-card--ia .jfi-chip:hover {
+  border-color: rgba(232, 142, 88, 0.85);
+  box-shadow: 0 8px 26px rgba(232, 142, 88, 0.22);
+}
+
+.jfi-card--ia .jfi-cta {
+  box-shadow: 0 16px 44px rgba(232, 142, 88, 0.35);
+}
+
+@media (max-width: 620px) {
+  .jfi-chat-tag {
+    display: none;
+  }
+
+  .jfi-avatar {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+  }
+}
