@@ -110,7 +110,7 @@ const inclui = [
   "Acesso imediato às aulas do Método JFV",
   "Lives semanais com a Priscila Sinópolis",
   "Comunidade ativa + conteúdo novo toda semana",
-  "Kit de ferramentas: CRM, organização de KPIs e gerador de contratos",
+  "Kit de ferramentas de presente: CRM, organização de KPIs e gerador de contratos",
   "JFI.A, a IA que te dá dica de vendas e gestão 24h",
 ];
 

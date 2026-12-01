@@ -58,7 +58,7 @@ const numCards = [
   {
     n: "3",
     t: "Kit de ferramentas + JFI.A, a IA 24h",
-    d: "CRM, organização de KPIs e gerador de contratos pra colocar ordem na operação. E uma inteligência artificial que te dá dica de vendas e de gestão a qualquer hora.",
+    d: "CRM, organização de KPIs e gerador de contratos, que vêm de presente pra colocar ordem na operação. E uma inteligência artificial que te dá dica de vendas e de gestão a qualquer hora.",
   },
   {
     n: "4",
@@ -95,7 +95,7 @@ const inclui = [
   "Aulas práticas do Método JFV, acesso imediato",
   "Lives semanais com a Priscila Sinópolis",
   "Comunidade ativa pra trocar experiência todo dia",
-  "Kit de ferramentas: CRM, organização de KPIs e gerador de contratos",
+  "Kit de ferramentas de presente: CRM, organização de KPIs e gerador de contratos",
   "JFI.A, a IA que te dá dica de vendas e gestão 24h",
   "Scripts e modelos de abordagem prontos",
 ];

@@ -159,6 +159,18 @@ const ferramentas = [
     ],
   },
   {
+    id: "kpis",
+    nome: "Organização de KPIs",
+    titulo: "Seus números pessoais, organizados sem esforço",
+    texto:
+      "Eu prego que vender é processo, e processo se mede. Aqui você acompanha os seus próprios indicadores e vê onde está acertando e onde precisa ajustar.",
+    itens: [
+      "Acompanhe contatos, propostas e fechamentos",
+      "Taxa de conversão calculada pra você",
+      "Visão do mês pra saber onde focar amanhã",
+    ],
+  },
+  {
     id: "contratos",
     nome: "Gerador de contratos",
     titulo: "Contrato pronto em minutos",
@@ -179,13 +191,14 @@ export function KitFerramentas() {
   return (
     <div className="jfi-block">
       <div className="jfi-card">
-        <span className="jfi-eyebrow">Kit de ferramentas</span>
+        <span className="jfi-eyebrow">Bônus incluso na assinatura</span>
         <h2 className="jfi-title">
-          Ferramentas prontas pra organizar a sua operação
+          Ao assinar, você ainda leva o Kit de Ferramentas de presente
         </h2>
         <p className="jfi-sub">
-          Além das aulas e do JFI.A, você recebe um kit de ferramentas pra colocar
-          ordem na sua rotina de vendas. Clica em cada uma pra conhecer:
+          Além das aulas, das lives, da comunidade e do JFI.A, eu te dou esse kit
+          pra colocar ordem na sua operação. Sem pagar nada a mais por ele. Clica
+          em cada ferramenta pra conhecer:
         </p>
 
         <div className="jfi-tabs" role="tablist">
@@ -243,6 +256,32 @@ export function KitFerramentas() {
               </div>
             )}
 
+            {ferramenta.id === "kpis" && (
+              <div className="jfi-goal">
+                <div className="jfi-goal-row">
+                  <span>Contatos feitos</span>
+                  <strong>42 de 60</strong>
+                </div>
+                <div className="jfi-goal-bar">
+                  <div className="jfi-goal-fill" style={{ width: "70%" }} />
+                </div>
+                <div className="jfi-goal-row" style={{ marginTop: 14 }}>
+                  <span>Propostas enviadas</span>
+                  <strong>11 de 15</strong>
+                </div>
+                <div className="jfi-goal-bar">
+                  <div className="jfi-goal-fill" style={{ width: "73%" }} />
+                </div>
+                <div className="jfi-goal-row" style={{ marginTop: 14 }}>
+                  <span>Taxa de conversão</span>
+                  <strong>18%</strong>
+                </div>
+                <div className="jfi-goal-bar">
+                  <div className="jfi-goal-fill" style={{ width: "62%" }} />
+                </div>
+              </div>
+            )}
+
             {ferramenta.id === "contratos" && (
               <div className="jfi-doc">
                 <div className="jfi-doc-line w-50" />
@@ -257,10 +296,10 @@ export function KitFerramentas() {
         </div>
 
         <a className="jfi-cta" href={CHECKOUT} target="_blank" rel="noopener noreferrer">
-          Quero essas ferramentas comigo
+          Quero meu kit de ferramentas
         </a>
         <p className="jfi-cta-note">
-          Tudo incluído na Assinatura JFV por R$19,90/mês
+          Vem de presente na Assinatura JFV por R$19,90/mês, sem custo adicional
         </p>
       </div>
     </div>
