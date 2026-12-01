@@ -24,6 +24,9 @@ export type Venda = {
   valor: number;
   produto: string;
   cliente: string;
+  /** Dados usados no rastreamento de compra da Meta (CAPI). */
+  email?: string;
+  telefone?: string;
 };
 
 export type ResumoVendas = {
@@ -192,6 +195,14 @@ export async function loadVendas(
           valor: emReais(bruto),
           produto: String(venda.product?.name ?? venda.type ?? ""),
           cliente: String(venda.customer?.name ?? ""),
+          email: venda.customer?.email
+            ? String(venda.customer.email)
+            : undefined,
+          telefone: venda.customer?.phone
+            ? String(venda.customer.phone)
+            : venda.customer?.mobile
+              ? String(venda.customer.mobile)
+              : undefined,
         });
       }
 
@@ -202,6 +213,25 @@ export async function loadVendas(
     const confirmadas = vendas.filter((v) =>
       STATUS_CONFIRMADAS.includes(v.status)
     );
+
+    // Envia as vendas aprovadas para a Meta (Purchase via CAPI). Pedidos já
+    // enviados (pelo webhook ou por consultas anteriores) são ignorados.
+    try {
+      const { sincronizarComprasMeta } = await import("@/lib/meta/compras");
+      await sincronizarComprasMeta(
+        confirmadas.map((v) => ({
+          pedidoId: v.id,
+          valor: v.valor,
+          dataISO: v.data || undefined,
+          nome: v.cliente || undefined,
+          email: v.email,
+          telefone: v.telefone,
+        }))
+      );
+    } catch (error) {
+      console.warn("[meta-capi] Sincronização de compras falhou:", error);
+    }
+
     const faturamento = confirmadas.reduce((soma, v) => soma + v.valor, 0);
 
     const porDiaMap = new Map<string, { vendas: number; faturamento: number }>();

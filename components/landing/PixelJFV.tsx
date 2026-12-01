@@ -46,6 +46,29 @@ function track(event: string, data?: Record<string, unknown>): void {
   }
 }
 
+function cookie(nome: string): string | undefined {
+  const achou = document.cookie.match(new RegExp(`(?:^|; )${nome}=([^;]*)`));
+  return achou ? decodeURIComponent(achou[1]) : undefined;
+}
+
+/**
+ * Anexa os identificadores de atribuição da Meta (`fbp`, `fbc`) ao link de
+ * checkout da Kiwify. Assim o webhook da consegue casar a compra
+ * com o clique e o Purchase enviado via CAPI volta atribuído à campanha.
+ */
+function comAtribuicaoMeta(anchor: HTMLAnchorElement, href: string): void {
+  try {
+    const url = new URL(href, window.location.href);
+    const fbp = cookie("_fbp");
+    const fbc = cookie("_fbc");
+    if (fbp) url.searchParams.set("fbp", fbp);
+    if (fbc) url.searchParams.set("fbc", fbc);
+    anchor.setAttribute("href", url.toString());
+  } catch {
+    // link malformado segue sem os parâmetros
+  }
+}
+
 export function PixelJFV() {
   const pathname = usePathname();
   const carregado = useRef(false);
@@ -75,6 +98,7 @@ export function PixelJFV() {
 
       if (/kiwify\.com|\/checkout/i.test(href)) {
         track("InitiateCheckout", { content_name: "Assinatura JFV" });
+        if (anchor) comAtribuicaoMeta(anchor, href);
       }
     };
 
