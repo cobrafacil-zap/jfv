@@ -7,6 +7,7 @@ import {
   KitFerramentas,
 } from "@/components/landing/JfiInterativo";
 import { StickyCta } from "@/components/landing/StickyCta";
+import { VideoVsl } from "@/components/landing/VideoVsl";
 import {
   Play,
   ChevronDown,
@@ -164,17 +165,13 @@ export default async function Vendas3Page() {
             sorte</strong>, por menos de R$0,70 por dia.
           </p>
 
-          {/* Bloco visual no lugar do VSL */}
+          {/* VSL */}
           <div className="v3-video">
-            <img
-              src="/priscila/palestra-bg.jpg"
-              alt="Priscila Sinópolis apresentando o Método JFV"
+            <VideoVsl
+              src="/vendas3/vsl.mp4"
+              poster="/vendas3/vsl-poster.jpg"
+              frameClassName="v3-video-frame"
             />
-            <div className="v3-video-play">
-              <span>
-                <Play />
-              </span>
-            </div>
             <p className="v3-video-caption">
               Priscila Sinópolis · criadora do Método JFV · +500 clientes atendidos
             </p>

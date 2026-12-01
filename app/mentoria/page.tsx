@@ -165,7 +165,7 @@ export default function MentoriaPage() {
             sair.
           </p>
 
-          <VideoVsl />
+          <VideoVsl src="/mentoria/vsl.mp4" poster="/mentoria/vsl-poster.jpg" />
 
           <CtaMentoria
             placement="hero"

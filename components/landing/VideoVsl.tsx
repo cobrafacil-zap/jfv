@@ -3,11 +3,19 @@
 import { useEffect, useRef, useState } from "react";
 
 /**
- * VSL da mentoria: começa sozinha muda quando a página abre (navegadores
- * só permitem autoplay sem som), com as legendas que já estão no vídeo.
- * O botão "Ativar som" liga o áudio no primeiro clique.
+ * VSL com autoplay mudo quando a página abre (navegadores só permitem
+ * autoplay sem som), com controles nativos (pausa, volume) e um botão
+ * "Ativar som". As legendas já estão queimadas no vídeo.
  */
-export function VideoVsl() {
+export function VideoVsl({
+  src,
+  poster,
+  frameClassName = "mn-video-frame",
+}: {
+  src: string;
+  poster: string;
+  frameClassName?: string;
+}) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [somLigado, setSomLigado] = useState(false);
 
@@ -28,7 +36,7 @@ export function VideoVsl() {
   }
 
   return (
-    <div className="mn-video-frame">
+    <div className={frameClassName}>
       <video
         ref={videoRef}
         className="mn-video"
@@ -37,10 +45,10 @@ export function VideoVsl() {
         controls
         playsInline
         preload="auto"
-        poster="/mentoria/vsl-poster.jpg"
+        poster={poster}
         onVolumeChange={(event) => setSomLigado(!event.currentTarget.muted)}
       >
-        <source src="/mentoria/vsl.mp4" type="video/mp4" />
+        <source src={src} type="video/mp4" />
         Seu navegador não suporta vídeo embutido.
       </video>
       {!somLigado && (

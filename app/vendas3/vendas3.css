@@ -192,6 +192,34 @@
   aspect-ratio: 16 / 10;
   object-fit: cover;
 }
+.v3-video-frame {
+  position: relative;
+}
+.v3-video-frame video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #000;
+}
+.v3-video-frame .mn-video-som {
+  position: absolute;
+  right: 14px;
+  bottom: 58px;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(10, 10, 10, 0.82);
+  color: #fff;
+  font-family: var(--font-inter), "Inter", system-ui, sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+}
+.v3-video-frame .mn-video-som:hover {
+  background: rgba(218, 122, 72, 0.92);
+}
 .v3-video-caption {
   position: absolute;
   left: 0;
