@@ -567,7 +567,8 @@
 
 .jfi-sticky-wrap .lpj-sticky,
 .jfi-sticky-wrap .v2-sticky,
-.jfi-sticky-wrap .v3-sticky {
+.jfi-sticky-wrap .v3-sticky,
+.jfi-sticky-wrap .mn-cta-sticky {
   opacity: 0;
   transform: translateY(110%);
   pointer-events: none;
@@ -576,7 +577,8 @@
 
 .jfi-sticky-wrap.is-visible .lpj-sticky,
 .jfi-sticky-wrap.is-visible .v2-sticky,
-.jfi-sticky-wrap.is-visible .v3-sticky {
+.jfi-sticky-wrap.is-visible .v3-sticky,
+.jfi-sticky-wrap.is-visible .mn-cta-sticky {
   opacity: 1;
   transform: none;
   pointer-events: auto;
