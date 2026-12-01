@@ -4,7 +4,9 @@ import { getLandingContent } from "@/lib/landing-content";
 import {
   DiagnosticoRapido,
   JfiADemo,
+  KitFerramentas,
 } from "@/components/landing/JfiInterativo";
+import { StickyCta } from "@/components/landing/StickyCta";
 import {
   Play,
   ChevronDown,
@@ -108,7 +110,7 @@ const inclui = [
   "Acesso imediato às aulas do Método JFV",
   "Lives semanais com a Priscila Sinópolis",
   "Comunidade ativa + conteúdo novo toda semana",
-  "Kit de organização de vendas pronto pra usar",
+  "Kit de ferramentas: CRM, organização de KPIs e gerador de contratos",
   "JFI.A, a IA que te dá dica de vendas e gestão 24h",
 ];
 
@@ -259,6 +261,11 @@ export default async function Vendas3Page() {
       {/* ============================ JFI.A ============================ */}
       <section className="v3-section">
         <JfiADemo />
+      </section>
+
+      {/* ============================ KIT DE FERRAMENTAS ============================ */}
+      <section className="v3-section">
+        <KitFerramentas />
       </section>
 
       {/* ============================ ANCORAGEM DE PREÇO ============================ */}
@@ -440,11 +447,13 @@ export default async function Vendas3Page() {
       </footer>
 
       {/* Barra fixa mobile */}
-      <div className="v3-sticky">
-        <a className="v3-btn" href={CHECKOUT} target="_blank" rel="noopener noreferrer">
-          Assinar por R$19,90/mês
-        </a>
-      </div>
+      <StickyCta>
+        <div className="v3-sticky">
+          <a className="v3-btn" href={CHECKOUT} target="_blank" rel="noopener noreferrer">
+            Assinar por R$19,90/mês
+          </a>
+        </div>
+      </StickyCta>
     </main>
   );
 }

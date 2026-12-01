@@ -492,3 +492,31 @@
 @media (max-width: 620px) {
   .v2-sticky { display: block; }
 }
+
+/* ============================
+   Ajustes de mobile
+   ============================ */
+@media (max-width: 620px) {
+  .v2 {
+    padding-bottom: 96px;
+  }
+  .v2-section {
+    padding: clamp(48px, 12vw, 72px) 0;
+  }
+  .v2-btn {
+    width: 100%;
+    padding: 18px 22px;
+  }
+  .v2-trust {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+  .v2-inside,
+  .v2-about {
+    gap: 22px;
+  }
+  .v2-guarantee {
+    padding: clamp(48px, 12vw, 72px) 0;
+  }
+}

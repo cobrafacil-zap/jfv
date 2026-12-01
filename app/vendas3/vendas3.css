@@ -552,3 +552,29 @@
   .v3-sticky { display: block; }
   .v3-h1 .v3-underline { white-space: normal; }
 }
+
+/* ============================
+   Ajustes de mobile
+   ============================ */
+@media (max-width: 620px) {
+  .v3 {
+    padding-bottom: 96px;
+  }
+  .v3-section {
+    padding: clamp(48px, 12vw, 72px) 0;
+  }
+  .v3-btn {
+    max-width: 100%;
+    padding: 19px 22px;
+  }
+  .v3-carousel {
+    grid-auto-columns: minmax(78vw, 1fr);
+  }
+  .v3-price-big {
+    font-size: clamp(2.6rem, 13vw, 3.6rem);
+  }
+  .v3-anchor,
+  .v3-guarantee {
+    padding: clamp(48px, 12vw, 72px) 0;
+  }
+}

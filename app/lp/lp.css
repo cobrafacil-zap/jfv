@@ -414,3 +414,40 @@
   .lpj-sticky { display: flex; }
   .lpj { padding-bottom: 96px; }
 }
+
+/* ============================
+   Sobre: duas colunas que empilham no mobile
+   ============================ */
+.lpj-about {
+  display: grid;
+  grid-template-columns: minmax(260px, 380px) 1fr;
+  gap: clamp(28px, 5vw, 64px);
+  align-items: center;
+}
+
+@media (max-width: 860px) {
+  .lpj-about {
+    grid-template-columns: 1fr;
+  }
+  .lpj-about > img {
+    max-width: 420px;
+    width: 100%;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 620px) {
+  .lpj-section {
+    padding: clamp(48px, 12vw, 72px) 0;
+  }
+  .lpj-cta {
+    width: 100%;
+    padding: 18px 22px;
+  }
+  .lpj-seals {
+    justify-content: center;
+  }
+  .lpj-offer {
+    padding: clamp(24px, 6vw, 36px) clamp(16px, 4vw, 24px);
+  }
+}

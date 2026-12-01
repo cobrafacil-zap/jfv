@@ -3,10 +3,12 @@ import Link from "next/link";
 import { getLandingContent } from "@/lib/landing-content";
 import { Footer } from "@/components/landing/Footer";
 import { WhatsAppFloat } from "@/components/landing/WhatsAppFloat";
+import { StickyCta } from "@/components/landing/StickyCta";
 import {
   CalculadoraVendas,
   DiagnosticoRapido,
   JfiADemo,
+  KitFerramentas,
 } from "@/components/landing/JfiInterativo";
 import {
   CheckCircle2,
@@ -54,7 +56,7 @@ const inclui = [
   "Aulas práticas do Método JFV, do zero ao avançado",
   "Lives semanais comigo, pra tirar dúvida ao vivo",
   "Comunidade ativa pra trocar ideia todo dia",
-  "Kit de organização de vendas pronto pra usar",
+  "Kit de ferramentas: CRM, organização de KPIs e gerador de contratos",
   "JFI.A, a IA que te dá dicas de vendas e gestão 24h",
   "Scripts e modelos de abordagem pra você aplicar hoje",
 ];
@@ -282,6 +284,11 @@ export default async function LpPage() {
         <JfiADemo />
       </section>
 
+      {/* ============================ KIT DE FERRAMENTAS ============================ */}
+      <section className="lpj-section">
+        <KitFerramentas />
+      </section>
+
       {/* ============================ COMO FUNCIONA ============================ */}
       <section className="lpj-section">
         <div className="lpj-wrap">
@@ -352,15 +359,7 @@ export default async function LpPage() {
 
       {/* ============================ QUEM É A PRISCILA ============================ */}
       <section className="lpj-section">
-        <div
-          className="lpj-wrap"
-          style={{
-            display: "grid",
-            gridTemplateColumns: "minmax(260px, 380px) 1fr",
-            gap: "clamp(28px, 5vw, 64px)",
-            alignItems: "center",
-          }}
-        >
+        <div className="lpj-wrap lpj-about">
           <img
             src="/priscila/sobre-main.jpg"
             alt="Priscila Sinópolis"
@@ -547,12 +546,14 @@ export default async function LpPage() {
       <WhatsAppFloat />
 
       {/* Barra fixa de CTA no mobile */}
-      <div className="lpj-sticky">
-        <span className="lpj-sticky-price">Assinatura JFV · R$19,90/mês</span>
-        <a className="lpj-cta" href={CHECKOUT} target="_blank" rel="noopener noreferrer">
-          Assinar agora
-        </a>
-      </div>
+      <StickyCta>
+        <div className="lpj-sticky">
+          <span className="lpj-sticky-price">Assinatura JFV · R$19,90/mês</span>
+          <a className="lpj-cta" href={CHECKOUT} target="_blank" rel="noopener noreferrer">
+            Assinar agora
+          </a>
+        </div>
+      </StickyCta>
     </main>
   );
 }

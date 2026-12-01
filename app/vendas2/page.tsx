@@ -4,7 +4,9 @@ import { getLandingContent } from "@/lib/landing-content";
 import {
   CalculadoraVendas,
   JfiADemo,
+  KitFerramentas,
 } from "@/components/landing/JfiInterativo";
+import { StickyCta } from "@/components/landing/StickyCta";
 import {
   CheckCircle2,
   ArrowRight,
@@ -55,8 +57,8 @@ const numCards = [
   },
   {
     n: "3",
-    t: "Kit de organização + JFI.A, a IA 24h",
-    d: "Um kit pronto pra organizar seus contatos, metas e follow-ups. E uma inteligência artificial que te dá dica de vendas e de gestão a qualquer hora.",
+    t: "Kit de ferramentas + JFI.A, a IA 24h",
+    d: "CRM, organização de KPIs e gerador de contratos pra colocar ordem na operação. E uma inteligência artificial que te dá dica de vendas e de gestão a qualquer hora.",
   },
   {
     n: "4",
@@ -93,7 +95,7 @@ const inclui = [
   "Aulas práticas do Método JFV, acesso imediato",
   "Lives semanais com a Priscila Sinópolis",
   "Comunidade ativa pra trocar experiência todo dia",
-  "Kit de organização de vendas pronto pra usar",
+  "Kit de ferramentas: CRM, organização de KPIs e gerador de contratos",
   "JFI.A, a IA que te dá dica de vendas e gestão 24h",
   "Scripts e modelos de abordagem prontos",
 ];
@@ -275,6 +277,11 @@ export default async function Vendas2Page() {
         <JfiADemo />
       </section>
 
+      {/* ============================ KIT DE FERRAMENTAS ============================ */}
+      <section className="v2-section">
+        <KitFerramentas />
+      </section>
+
       {/* ============================ ÁREA DE MEMBROS ============================ */}
       <section className="v2-section">
         <div className="v2-wrap">
@@ -441,14 +448,16 @@ export default async function Vendas2Page() {
       </footer>
 
       {/* Barra fixa mobile */}
-      <div className="v2-sticky">
-        <a className="v2-btn" href={CHECKOUT} target="_blank" rel="noopener noreferrer">
-          Assinar por R$19,90
-          <span className="v2-btn-arrow">
-            <ArrowRight />
-          </span>
-        </a>
-      </div>
+      <StickyCta>
+        <div className="v2-sticky">
+          <a className="v2-btn" href={CHECKOUT} target="_blank" rel="noopener noreferrer">
+            Assinar por R$19,90
+            <span className="v2-btn-arrow">
+              <ArrowRight />
+            </span>
+          </a>
+        </div>
+      </StickyCta>
     </main>
   );
 }
