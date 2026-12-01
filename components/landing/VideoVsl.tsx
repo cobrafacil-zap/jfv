@@ -34,6 +34,7 @@ export function VideoVsl() {
         className="mn-video"
         autoPlay
         muted
+        controls
         playsInline
         preload="auto"
         poster="/mentoria/vsl-poster.jpg"
