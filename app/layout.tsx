@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import { Tracker } from "@/components/analytics/Tracker";
+import { PixelJFV } from "@/components/landing/PixelJFV";
 import { getThemeColors, buildThemeCss } from "@/lib/theme-colors";
 
 // Fontes hospedadas localmente (app/fonts) para o build não depender da rede
@@ -109,6 +110,7 @@ export default async function RootLayout({
       </head>
       <body className="bg-bg-primary text-text-primary font-body antialiased">
         <Tracker />
+        <PixelJFV />
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>
