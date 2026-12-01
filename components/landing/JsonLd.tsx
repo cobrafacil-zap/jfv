@@ -62,7 +62,7 @@ export function JsonLd({ content }: { content: LandingContent }) {
       organization,
       {
         "@type": "WebSite",
-        name: "Priscila Sinópolis — Método JFV",
+        name: "Priscila Sinópolis · Método JFV",
         url: SITE_URL,
         inLanguage: "pt-BR",
       },

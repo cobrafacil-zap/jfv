@@ -45,7 +45,7 @@ const themeScript = `(function(){try{
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://jfv.smdigtal.com"),
-  title: "Priscila Sinópolis — Método JFV | Jeito Fácil de Vender",
+  title: "Priscila Sinópolis · Método JFV | Jeito Fácil de Vender",
   description:
     "Especialista em Vendas, Estratégia Comercial e Gestão. Mais de 7 anos ajudando pessoas e empresas a venderem mais com o Método JFV.",
   keywords: [
@@ -64,7 +64,7 @@ export const metadata: Metadata = {
     apple: "/favicon.svg",
   },
   openGraph: {
-    title: "Priscila Sinópolis — Método JFV | Jeito Fácil de Vender",
+    title: "Priscila Sinópolis · Método JFV | Jeito Fácil de Vender",
     description:
       "Especialista em Vendas e criadora do Método JFV — o jeito simples e poderoso de vender mais todos os dias.",
     url: "https://jfv.smdigtal.com",
@@ -76,14 +76,14 @@ export const metadata: Metadata = {
         url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Priscila Sinópolis — Método JFV, Jeito Fácil de Vender",
+        alt: "Priscila Sinópolis · Método JFV, Jeito Fácil de Vender",
         type: "image/jpeg",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Priscila Sinópolis — Método JFV | Jeito Fácil de Vender",
+    title: "Priscila Sinópolis · Método JFV | Jeito Fácil de Vender",
     description:
       "O método que já ajudou +500 pessoas a vender melhor. Jeito Fácil de Vender, com Priscila Sinópolis.",
     images: ["/og-image.jpg"],
