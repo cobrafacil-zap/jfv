@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { StickyCta } from "@/components/landing/StickyCta";
+import { VideoVsl } from "@/components/landing/VideoVsl";
+import { CtaMentoria } from "@/components/landing/CtaMentoria";
 import {
   CheckCircle2,
-  ArrowRight,
   Compass,
   Users,
   TrendingUp,
@@ -13,7 +14,7 @@ import "./mentoria.css";
 export const metadata: Metadata = {
   title: "Mentoria Do Zero aos 10k | Priscila Sinópolis",
   description:
-    "Acompanhamento individual para estruturar seu negócio do zero e alcançar seus primeiros R$ 10 mil por mês. Turma com vagas limitadas e seleção por aplicação.",
+    "Acompanhamento individual pra você estruturar seu negócio do zero e chegar aos seus primeiros R$ 10 mil por mês. Turma com vagas limitadas e seleção por aplicação.",
   keywords: [
     "mentoria de vendas",
     "mentoria do zero aos 10k",
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Mentoria Do Zero aos 10k | Priscila Sinópolis",
     description:
-      "O acompanhamento individual para estruturar seu negócio do zero e alcançar seus primeiros R$ 10 mil por mês. Vagas limitadas.",
+      "O acompanhamento individual pra você sair do zero e chegar aos seus primeiros R$ 10 mil por mês. Vagas limitadas.",
     url: "https://jfv.smdigtal.com/mentoria",
     siteName: "Priscila Sinópolis · Método JFV",
     locale: "pt_BR",
@@ -35,42 +36,42 @@ export const metadata: Metadata = {
 };
 
 const WHATSAPP_URL = `https://wa.me/5543996820296?text=${encodeURIComponent(
-  "Olá, Priscila! Assisti ao vídeo da Mentoria Do Zero aos 10k e quero saber se ainda tem vaga."
+  "Oi, Priscila! Vi o vídeo da Mentoria Do Zero aos 10k e quero saber se ainda tem vaga."
 )}`;
 
 const paraQuemE = [
-  "Você está começando do zero e quer estruturar um negócio que gere renda de verdade",
-  "Já vende, mas sem processo — cada mês é uma aposta diferente",
-  "Quer acompanhamento próximo, com alguém olhando para o SEU caso",
-  "Está disposto(a) a aplicar o método, não só assistir",
+  "Você tá começando do zero e quer montar um negócio que gere renda de verdade",
+  "Já vende, mas vive no improviso e cada mês vira uma aposta diferente",
+  "Quer alguém de perto, olhando pro seu caso e não pro caso de mais 200 pessoas",
+  "Topa aplicar o método na prática, não só assistir",
 ];
 
 const paraQuemNaoE = [
-  "Quer resultado sem aplicar nada",
-  "Procura atalho mágico ou fórmula pronta",
-  "Não tem tempo nenhum na semana para colocar a mão na massa",
+  "Quer resultado sem colocar a mão na massa",
+  "Procura atalho mágico ou fórmula de bolo",
+  "Não tem nenhum tempo na semana pra dedicar ao negócio",
 ];
 
 const entregaveis = [
   {
     icon: Compass,
     title: "Diagnóstico e plano de ação",
-    desc: "No primeiro encontro mapeamos o seu momento e montamos um plano claro: o que fazer, em que ordem e com qual meta.",
+    desc: "Logo no primeiro encontro a gente entende onde você está e monta um plano claro: o que fazer, em que ordem e com qual meta.",
   },
   {
     icon: Users,
     title: "Encontros individuais",
-    desc: "Mentoria particular, olhando para o seu negócio — não é aula em grupo gravada. Cada sessão parte da sua realidade.",
+    desc: "É você e eu, olhando pro seu negócio. Nada de aula em grupo gravada: cada sessão parte da sua realidade.",
   },
   {
     icon: TrendingUp,
     title: "Método JFV aplicado ao seu caso",
-    desc: "As seis etapas do método adaptadas para o seu produto, seu mercado e o seu momento. Teoria só quando serve para a sua venda.",
+    desc: "As seis etapas do método ajustadas pro seu produto, seu mercado e o seu momento. Teoria só quando ajuda na sua venda.",
   },
   {
     icon: MessageCircle,
     title: "Acompanhamento entre os encontros",
-    desc: "Dúvida no meio da semana não espera: você tem suporte por WhatsApp para não travar na aplicação.",
+    desc: "Travou no meio da semana? Não precisa esperar: o suporte por WhatsApp tá lá pra você não parar.",
   },
 ];
 
@@ -78,22 +79,22 @@ const passos = [
   {
     n: "1",
     t: "Você fala com a gente no WhatsApp",
-    d: "Clique no botão e conte um pouco do seu momento. É uma conversa, não um formulário frio.",
+    d: "É só clicar no botão e contar um pouco do seu momento. Uma conversa de gente pra gente, sem formulário frio.",
   },
   {
     n: "2",
-    t: "Conversa de alinhamento",
-    d: "Entendemos seu objetivo, seu momento e se a mentoria faz sentido para você agora.",
+    t: "A gente se conhece",
+    d: "Entendemos seu objetivo e seu momento, e vemos juntos se a mentoria faz sentido pra você agora.",
   },
   {
     n: "3",
     t: "Seleção e proposta",
-    d: "As vagas são limitadas para manter a qualidade do acompanhamento. Se houver fit, você recebe a proposta.",
+    d: "As vagas são limitadas pra cuidar direito de cada pessoa. Se fizer sentido prós dois, você recebe a proposta.",
   },
   {
     n: "4",
     t: "Começamos a mentoria",
-    d: "Plano de ação na primeira semana e a partir daí: execução, acompanhamento e ajuste de rota.",
+    d: "Plano de ação já na primeira semana. Depois disso é executar, acompanhar e ajustar a rota junto.",
   },
 ];
 
@@ -127,19 +128,19 @@ const depoimentos = [
 const faq = [
   {
     q: "Como funciona a seleção?",
-    a: "As vagas são limitadas para garantir acompanhamento de verdade. A conversa inicial serve para entender seu momento e alinhar expectativas — se houver fit, você recebe a proposta.",
+    a: "As vagas são limitadas pra garantir acompanhamento de verdade. A conversa inicial é pra entender seu momento e alinhar expectativas. Se fizer sentido, você recebe a proposta.",
   },
   {
-    q: "Serve para o meu tipo de negócio?",
-    a: "O método funciona para serviços, varejo, imóveis, infoprodutos, B2B, consultoria e tecnologia. Onde existe alguém decidindo uma compra, ele se aplica.",
+    q: "Serve pro meu tipo de negócio?",
+    a: "O método funciona pra serviços, varejo, imóveis, infoprodutos, B2B, consultoria e tecnologia. Onde existe alguém decidindo uma compra, ele se aplica.",
   },
   {
     q: "Quanto tempo por semana eu preciso dedicar?",
-    a: "O suficiente para executar o plano: a mentoria é curta e objetiva, mas exige aplicação. O que você coloca em campo é o que gera resultado.",
+    a: "O suficiente pra executar o plano. A mentoria é curta e objetiva, mas pede aplicação: é o que você coloca em campo que gera resultado.",
   },
   {
     q: "Tem garantia?",
-    a: "Cada caso é discutido na conversa inicial, com transparência sobre o que a mentoria entrega. Sem promessa vazia: combinamos expectativas antes de começar.",
+    a: "Cada caso a gente conversa abertamente logo no início, com total transparência sobre o que a mentoria entrega. Sem promessa vazia: combinamos as expectativas antes de começar.",
   },
 ];
 
@@ -154,38 +155,22 @@ export default function MentoriaPage() {
             MENTORIA DO ZERO AOS 10K · VAGAS LIMITADAS
           </p>
           <h1 className="mn-h1">
-            O acompanhamento individual para você sair do zero e alcançar seus
+            Acompanhamento individual pra você sair do zero e chegar aos seus
             <span className="mn-h1-destaque"> primeiros R$ 10 mil por mês</span>
           </h1>
           <p className="mn-sub">
-            Não é curso gravado nem turma de 200 pessoas. É mentoria particular,
-            olhando para o seu negócio, com plano de ação e acompanhamento de
-            perto até a venda acontecer.
+            Isso aqui não é curso gravado nem turão de 200 pessoas. É mentoria,
+            do tipo que a gente senta e olha pro seu negócio de verdade. Com
+            plano de ação na mão e alguém acompanhando você de perto até a venda
+            sair.
           </p>
 
-          <div className="mn-video-frame">
-            <video
-              className="mn-video"
-              controls
-              playsInline
-              preload="metadata"
-              poster="/mentoria/vsl-poster.jpg"
-            >
-              <source src="/mentoria/vsl.mp4" type="video/mp4" />
-              Seu navegador não suporta vídeo embutido.
-            </video>
-          </div>
+          <VideoVsl />
 
-          <a
-            href={WHATSAPP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mn-cta"
-            data-wa-placement="hero"
-          >
-            Quero saber se ainda tem vaga
-            <ArrowRight size={18} aria-hidden />
-          </a>
+          <CtaMentoria
+            placement="hero"
+            label="Quero saber se ainda tem vaga"
+          />
           <p className="mn-cta-note">
             Seleção por aplicação · vagas limitadas · resposta pelo WhatsApp
           </p>
@@ -200,18 +185,19 @@ export default function MentoriaPage() {
             O PONTO DE VIRADA
           </p>
           <h2 className="mn-h2">
-            Vender no improviso cansa. Vender com processo muda o jogo.
+            Vender no improviso cansa qualquer um. Com um processo nas mãos,
+            tudo muda.
           </h2>
           <div className="mn-dor-grid">
             <p>
-              Toda semana é a mesma história: você tenta, às vezes funciona, e
-              no mês seguinte recomeça do zero. Sem script, sem cadência, sem
-              números — só esforço e torcida.
+              Toda semana é a mesma história: você tenta, às vezes dá certo, e
+              aí no mês seguinte recomeça tudo de novo. Sem script, sem
+              cadência, sem números. Só esforço e muita torcida.
             </p>
             <p>
-              A mentoria existe para acabar com isso. Em poucas semanas você
-              tem um processo claro, sabe exatamente o que fazer todo dia e
-              para de depender de sorte para fechar venda.
+              A mentoria existe justamente pra acabar com isso. Em poucas
+              semanas você tem um processo claro, sabe o que fazer todo dia e
+              para de depender de sorte pra fechar venda.
             </p>
           </div>
         </div>
@@ -224,7 +210,7 @@ export default function MentoriaPage() {
             <span className="mn-dot" aria-hidden />
             PARA QUEM É
           </p>
-          <h2 className="mn-h2">Esta mentoria é para você se...</h2>
+          <h2 className="mn-h2">Esta mentoria é pra você se...</h2>
           <div className="mn-split">
             <ul className="mn-lista mn-lista-sim">
               {paraQuemE.map((item) => (
@@ -255,7 +241,9 @@ export default function MentoriaPage() {
             <span className="mn-dot" aria-hidden />
             O QUE VOCÊ RECEBE
           </p>
-          <h2 className="mn-h2">Acompanhamento de perto, do diagnóstico à venda</h2>
+          <h2 className="mn-h2">
+            Acompanhamento de perto, do diagnóstico até a venda acontecer
+          </h2>
           <div className="mn-cards">
             {entregaveis.map(({ icon: Icon, title, desc }) => (
               <article className="mn-card" key={title}>
@@ -290,16 +278,10 @@ export default function MentoriaPage() {
             ))}
           </ol>
 
-          <a
-            href={WHATSAPP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mn-cta"
-            data-wa-placement="meio"
-          >
-            Começar minha aplicação no WhatsApp
-            <ArrowRight size={18} aria-hidden />
-          </a>
+          <CtaMentoria
+            placement="meio"
+            label="Começar minha aplicação no WhatsApp"
+          />
         </div>
       </section>
 
@@ -335,7 +317,7 @@ export default function MentoriaPage() {
         <div className="mn-wrap mn-mentora">
           <img
             className="mn-mentora-foto"
-            src="/priscila/depoimentos/d1.jpg"
+            src="/priscila/aplicacao-retrato.jpg"
             alt="Priscila Sinópolis"
             loading="lazy"
           />
@@ -346,10 +328,11 @@ export default function MentoriaPage() {
             </p>
             <h2 className="mn-h2">Priscila Sinópolis</h2>
             <p>
-              Criadora do Método JFV — Jeito Fácil de Vender. Já acompanhou de
-              perto profissionais e empresas que precisavam parar de improvisar
-              e colocar um processo de vendas de verdade para rodar. Na
-              mentoria, você não recebe aula: recebe acompanhamento.
+              Criadora do Método JFV, o Jeito Fácil de Vender. Ao longo dos
+              anos acompanhou de perto profissionais e empresas que precisavam
+              parar de improvisar e colocar um processo de vendas de verdade
+              pra rodar. Na mentoria você não recebe aula, recebe
+              acompanhamento.
             </p>
           </div>
         </div>
@@ -378,22 +361,17 @@ export default function MentoriaPage() {
       <section className="mn-final">
         <div className="mn-wrap">
           <h2 className="mn-h2">
-            As próximas vagas são limitadas. Se faz sentido, vamos conversar.
+            As próximas vagas são limitadas. Se você sentiu que faz sentido,
+            bora conversar.
           </h2>
           <p className="mn-sub">
-            Uma conversa de alinhamento, sem compromisso — para entender o seu
-            momento e ver se a mentoria é a jogada certa para você agora.
+            É só uma conversa, sem compromisso, pra entender seu momento e ver
+            se a mentoria é a jogada certa pra você agora.
           </p>
-          <a
-            href={WHATSAPP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mn-cta"
-            data-wa-placement="final"
-          >
-            Falar com a Priscila no WhatsApp
-            <ArrowRight size={18} aria-hidden />
-          </a>
+          <CtaMentoria
+            placement="final"
+            label="Falar com a Priscila no WhatsApp"
+          />
           <p className="mn-cta-note">
             Turma com vagas limitadas · seleção por aplicação
           </p>
@@ -401,15 +379,11 @@ export default function MentoriaPage() {
       </section>
 
       <StickyCta>
-        <a
-          href={WHATSAPP_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mn-cta mn-cta-sticky"
-          data-wa-placement="sticky"
-        >
-          Quero saber se ainda tem vaga
-        </a>
+        <CtaMentoria
+          placement="sticky"
+          label="Quero saber se ainda tem vaga"
+          sticky
+        />
       </StickyCta>
     </main>
   );
