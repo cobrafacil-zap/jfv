@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Check } from "lucide-react";
+import { BarChart3, Check, FileText, LayoutGrid } from "lucide-react";
 import "./jfi-interativo.css";
 
 const CHECKOUT = "https://pay.kiwify.com.br/5eytqTh";
@@ -141,53 +141,32 @@ export function JfiADemo() {
 }
 
 /* ============================================================
-   Kit de ferramentas: CRM, organização pessoal de KPIs e
-   gerador de contratos, com abas e uma prévia de cada um.
+   Kit de ferramentas: o presente incluso na assinatura, em uma
+   lista simples com cartões próprios.
    ============================================================ */
 
 const ferramentas = [
   {
     id: "crm",
+    icone: <LayoutGrid size={22} />,
     nome: "CRM simples",
-    titulo: "Nenhum cliente some mais no meio do caminho",
-    texto:
-      "Um CRM leve, feito pra quem vende todo dia. Você cadastra o contato, acompanha pelo funil e sabe exatamente em que etapa está cada negociação.",
-    itens: [
-      "Funil visual com as etapas da sua venda",
-      "Lembrete de follow-up pra ninguém ficar pra trás",
-      "Histórico de cada conversa em um lugar só",
-    ],
+    desc: "Seu funil e seus follow-ups organizados em um lugar só.",
   },
   {
     id: "kpis",
+    icone: <BarChart3 size={22} />,
     nome: "Organização de KPIs",
-    titulo: "Seus números pessoais, organizados sem esforço",
-    texto:
-      "Eu prego que vender é processo, e processo se mede. Aqui você acompanha os seus próprios indicadores e vê onde está acertando e onde precisa ajustar.",
-    itens: [
-      "Acompanhe contatos, propostas e fechamentos",
-      "Taxa de conversão calculada pra você",
-      "Visão do mês pra saber onde focar amanhã",
-    ],
+    desc: "Seus próprios números sempre à vista pra você saber onde focar.",
   },
   {
     id: "contratos",
+    icone: <FileText size={22} />,
     nome: "Gerador de contratos",
-    titulo: "Contrato pronto em minutos",
-    texto:
-      "Modelos de contrato prontos pra você preencher e enviar com cara de gente grande. Menos burocracia e mais venda fechada com segurança.",
-    itens: [
-      "Modelos prontos pra serviços e vendas",
-      "Preenchimento rápido, sem advogado",
-      "Visual profissional que passa confiança",
-    ],
+    desc: "Contrato pronto pra enviar em minutos, sem advogado.",
   },
 ];
 
 export function KitFerramentas() {
-  const [ativa, setAtiva] = useState("crm");
-  const ferramenta = ferramentas.find((f) => f.id === ativa) ?? ferramentas[0];
-
   return (
     <div className="jfi-block">
       <div className="jfi-card">
@@ -197,102 +176,17 @@ export function KitFerramentas() {
         </h2>
         <p className="jfi-sub">
           Além das aulas, das lives, da comunidade e do JFI.A, eu te dou esse kit
-          pra colocar ordem na sua operação. Sem pagar nada a mais por ele. Clica
-          em cada ferramenta pra conhecer:
+          pra colocar ordem na sua operação. Sem pagar nada a mais por ele:
         </p>
 
-        <div className="jfi-tabs" role="tablist">
+        <div className="jfi-tools">
           {ferramentas.map((f) => (
-            <button
-              key={f.id}
-              type="button"
-              role="tab"
-              aria-selected={ativa === f.id}
-              className={`jfi-tab ${ativa === f.id ? "is-active" : ""}`}
-              onClick={() => setAtiva(f.id)}
-            >
-              {f.nome}
-            </button>
-          ))}
-        </div>
-
-        <div className="jfi-tool">
-          <div>
-            <h3>{ferramenta.titulo}</h3>
-            <p>{ferramenta.texto}</p>
-            <ul>
-              {ferramenta.itens.map((item) => (
-                <li key={item}>
-                  <Check size={16} />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="jfi-visual" aria-hidden>
-            <div className="jfi-visual-head">
-              <span>{ferramenta.nome}</span>
-              <span>
-                <i className="jfi-visual-dot" />
-              </span>
+            <div className="jfi-tool-card" key={f.id}>
+              <span className="jfi-tool-ico">{f.icone}</span>
+              <strong>{f.nome}</strong>
+              <p>{f.desc}</p>
             </div>
-
-            {ferramenta.id === "crm" && (
-              <div className="jfi-pipe">
-                <div className="jfi-pipe-col">
-                  Novo contato
-                  <div className="jfi-pipe-card">Marina · indicação</div>
-                  <div className="jfi-pipe-card">Loja do Zé</div>
-                </div>
-                <div className="jfi-pipe-col">
-                  Em conversa
-                  <div className="jfi-pipe-card">Bruno · orçamento</div>
-                </div>
-                <div className="jfi-pipe-col">
-                  Fechado
-                  <div className="jfi-pipe-card">Camila · aprovado</div>
-                </div>
-              </div>
-            )}
-
-            {ferramenta.id === "kpis" && (
-              <div className="jfi-goal">
-                <div className="jfi-goal-row">
-                  <span>Contatos feitos</span>
-                  <strong>42 de 60</strong>
-                </div>
-                <div className="jfi-goal-bar">
-                  <div className="jfi-goal-fill" style={{ width: "70%" }} />
-                </div>
-                <div className="jfi-goal-row" style={{ marginTop: 14 }}>
-                  <span>Propostas enviadas</span>
-                  <strong>11 de 15</strong>
-                </div>
-                <div className="jfi-goal-bar">
-                  <div className="jfi-goal-fill" style={{ width: "73%" }} />
-                </div>
-                <div className="jfi-goal-row" style={{ marginTop: 14 }}>
-                  <span>Taxa de conversão</span>
-                  <strong>18%</strong>
-                </div>
-                <div className="jfi-goal-bar">
-                  <div className="jfi-goal-fill" style={{ width: "62%" }} />
-                </div>
-              </div>
-            )}
-
-            {ferramenta.id === "contratos" && (
-              <div className="jfi-doc">
-                <div className="jfi-doc-line w-50" />
-                <div className="jfi-doc-line w-90" />
-                <div className="jfi-doc-line w-70" />
-                <div className="jfi-doc-line w-90" />
-                <div className="jfi-doc-line w-70" />
-                <span className="jfi-doc-btn">Gerar contrato</span>
-              </div>
-            )}
-          </div>
+          ))}
         </div>
 
         <a className="jfi-cta" href={CHECKOUT} target="_blank" rel="noopener noreferrer">
