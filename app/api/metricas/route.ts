@@ -4,6 +4,7 @@ import { fetchEvents } from "@/lib/analytics/store";
 import { PeriodError, parsePeriod } from "@/lib/analytics/period";
 import { addDays, dayStartISO } from "@/lib/analytics/time";
 import type { StoredEvent } from "@/lib/analytics/types";
+import { loadVendas, saveCreds } from "@/lib/metricas/kiwify";
 import {
   METRICAS_COOKIE,
   createMetricasSession,
@@ -167,6 +168,7 @@ export async function GET(request: Request) {
     return NextResponse.json(
       {
         ...buildReport(current.events),
+        vendas: await loadVendas(period.from, period.to),
         period: { from: period.from, to: period.to, days: period.length },
         storage: current.mode,
         truncated: current.truncated,
@@ -203,6 +205,45 @@ export async function DELETE() {
 }
 
 export async function POST(request: Request) {
+  const body = await request.json().catch(() => ({}));
+
+  // Cadastro das credenciais da Kiwify: exige sessão válida do /metricas.
+  if (body?.kiwify) {
+    const token = cookies().get(METRICAS_COOKIE)?.value;
+    if (!verifyMetricasSession(token)) {
+      return NextResponse.json(
+        { error: "Não autorizado." },
+        { status: 401, headers: { "Cache-Control": "no-store" } }
+      );
+    }
+
+    const kiwify = body.kiwify as {
+      client_id?: unknown;
+      client_secret?: unknown;
+      account_id?: unknown;
+    };
+
+    const client_id = String(kiwify.client_id ?? "").trim();
+    const client_secret = String(kiwify.client_secret ?? "").trim();
+    const account_id = String(kiwify.account_id ?? "").trim();
+
+    if (!client_id || !client_secret || !account_id) {
+      return NextResponse.json(
+        { error: "Informe client_id, client_secret e account_id." },
+        { status: 400, headers: { "Cache-Control": "no-store" } }
+      );
+    }
+
+    const salvo = await saveCreds({ client_id, client_secret, account_id });
+    return NextResponse.json(
+      { ok: salvo },
+      {
+        status: salvo ? 200 : 500,
+        headers: { "Cache-Control": "no-store" },
+      }
+    );
+  }
+
   const ip = clientIp(request);
   const limit = checkLoginRateLimit(ip);
 
@@ -221,7 +262,6 @@ export async function POST(request: Request) {
     );
   }
 
-  const body = await request.json().catch(() => ({}));
   const password = typeof body?.password === "string" ? body.password : "";
 
   if (!verifyMetricasPassword(password)) {

@@ -21,12 +21,32 @@ type DayLine = {
   leads: number;
 };
 
+type VendaLinha = {
+  id: string;
+  data: string;
+  pagamento: string;
+  valor: number;
+  produto: string;
+  cliente: string;
+};
+
+type VendasResumo = {
+  disponivel: boolean;
+  total: number;
+  faturamento: number;
+  ticketMedio: number;
+  porDia: Array<{ day: string; vendas: number; faturamento: number }>;
+  ultimas: VendaLinha[];
+  erro?: string;
+};
+
 type Report = {
   totals: Line;
   pages: Line[];
   ads: Line[];
   days: DayLine[];
   devices: { mobile: number; desktop: number };
+  vendas: VendasResumo;
   period: { from: string; to: string; days: number };
   updatedAt: string;
 };
@@ -51,6 +71,14 @@ function formatDay(day: string): string {
 
 function formatPercent(value: number): string {
   return `${(value * 100).toFixed(1).replace(".", ",")}%`;
+}
+
+function formatBRL(value: number): string {
+  return value.toLocaleString("pt-BR", {
+    style: "currency",
+    currency: "BRL",
+    minimumFractionDigits: 2,
+  });
 }
 
 function formatDateTime(iso: string): string {
@@ -220,6 +248,28 @@ export default function MetricasPage() {
                 </div>
               </div>
               <div className="mx-kpi">
+                <div className="mx-label">Vendas confirmadas</div>
+                <div className="mx-value">
+                  {report.vendas?.disponivel ? report.vendas.total : "—"}
+                </div>
+                <div className="mx-hint">
+                  {report.vendas?.disponivel
+                    ? "pago na Kiwify"
+                    : "conectar a Kiwify"}
+                </div>
+              </div>
+              <div className="mx-kpi">
+                <div className="mx-label">Faturamento</div>
+                <div className="mx-value">
+                  {report.vendas?.disponivel ? formatBRL(report.vendas.faturamento) : "—"}
+                </div>
+                <div className="mx-hint">
+                  {report.vendas?.disponivel
+                    ? `ticket médio ${formatBRL(report.vendas.ticketMedio)}`
+                    : "vendas da Kiwify"}
+                </div>
+              </div>
+              <div className="mx-kpi">
                 <div className="mx-label">Cliques no WhatsApp</div>
                 <div className="mx-value">{report.totals.whatsapp}</div>
               </div>
@@ -243,6 +293,10 @@ export default function MetricasPage() {
                 {[
                   { label: "Visitas", value: report.totals.visits },
                   { label: "Checkout", value: report.totals.checkouts },
+                  {
+                    label: "Vendas",
+                    value: report.vendas?.disponivel ? report.vendas.total : 0,
+                  },
                   { label: "Leads", value: report.totals.leads },
                 ].map((step) => {
                   const base = report.totals.visits || 1;
@@ -341,6 +395,44 @@ export default function MetricasPage() {
             </section>
 
             <section className="mx-card">
+              <h2>Vendas confirmadas</h2>
+              <p className="mx-desc">
+                Compras pagas na Kiwify, o número que fecha a conta.
+              </p>
+              {!report.vendas?.disponivel ? (
+                <div className="mx-empty">
+                  {report.vendas?.erro ||
+                    "Conectando com a Kiwify..."}{" "}
+                </div>
+              ) : report.vendas.ultimas.length === 0 ? (
+                <div className="mx-empty">Nenhuma venda confirmada no período.</div>
+              ) : (
+                <table className="mx-table">
+                  <thead>
+                    <tr>
+                      <th>Cliente</th>
+                      <th>Produto</th>
+                      <th>Pagamento</th>
+                      <th>Data</th>
+                      <th className="mx-num">Valor</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {report.vendas.ultimas.map((venda) => (
+                      <tr key={venda.id}>
+                        <td>{venda.cliente || "Cliente"}</td>
+                        <td>{venda.produto || "Assinatura JFV"}</td>
+                        <td>{venda.pagamento || "—"}</td>
+                        <td>{venda.data ? formatDay(venda.data.slice(0, 10)) : "—"}</td>
+                        <td className="mx-num">{formatBRL(venda.valor)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              )}
+            </section>
+
+            <section className="mx-card">
               <h2>Por dia</h2>
               <p className="mx-desc">Visitas, checkouts e leads por dia.</p>
               {report.days.length === 0 ? (
@@ -352,18 +444,27 @@ export default function MetricasPage() {
                       <th>Dia</th>
                       <th className="mx-num">Visitas</th>
                       <th className="mx-num">Checkout</th>
+                      <th className="mx-num">Vendas</th>
                       <th className="mx-num">Leads</th>
                     </tr>
                   </thead>
                   <tbody>
-                    {[...report.days].reverse().map((line) => (
-                      <tr key={line.day}>
-                        <td>{formatDay(line.day)}</td>
-                        <td className="mx-num">{line.visits}</td>
-                        <td className="mx-num">{line.checkouts}</td>
-                        <td className="mx-num">{line.leads}</td>
-                      </tr>
-                    ))}
+                    {[...report.days].reverse().map((line) => {
+                      const vendaDia = report.vendas?.porDia.find(
+                        (v) => v.day === line.day
+                      );
+                      return (
+                        <tr key={line.day}>
+                          <td>{formatDay(line.day)}</td>
+                          <td className="mx-num">{line.visits}</td>
+                          <td className="mx-num">{line.checkouts}</td>
+                          <td className="mx-num">
+                            {vendaDia ? vendaDia.vendas : 0}
+                          </td>
+                          <td className="mx-num">{line.leads}</td>
+                        </tr>
+                      );
+                    })}
                   </tbody>
                 </table>
               )}
