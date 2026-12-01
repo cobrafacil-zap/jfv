@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getLandingContent } from "@/lib/landing-content";
 import {
+  DiagnosticoRapido,
+  JfiADemo,
+} from "@/components/landing/JfiInterativo";
+import {
   Play,
   ChevronDown,
   CheckCircle2,
@@ -11,9 +15,9 @@ import {
 import "./vendas3.css";
 
 export const metadata: Metadata = {
-  title: "Método JFV — Venda todos os dias com método | Priscila Sinópolis",
+  title: "Método JFV: venda todos os dias com método | Priscila Sinópolis",
   description:
-    "O Jeito Fácil de Vender: aulas, lives semanais, comunidade ativa e conteúdo novo toda semana para você vender com processo. Por apenas R$19,90/mês.",
+    "O Jeito Fácil de Vender: aulas, lives semanais, comunidade ativa, kit de organização e o JFI.A, a IA que te ajuda 24h. Por R$19,90/mês.",
   keywords: [
     "metodo jfv",
     "jeito facil de vender",
@@ -23,9 +27,9 @@ export const metadata: Metadata = {
     "R$ 19,90",
   ],
   openGraph: {
-    title: "Método JFV — Venda todos os dias com método",
+    title: "Método JFV: venda todos os dias com método",
     description:
-      "Aulas, lives semanais, comunidade ativa e conteúdo novo toda semana. Por apenas R$19,90/mês.",
+      "Aulas, lives semanais, comunidade ativa, kit de organização e o JFI.A. Por apenas R$19,90/mês.",
     url: "https://jfv.smdigtal.com/vendas3",
     siteName: "Priscila Sinópolis · Método JFV",
     locale: "pt_BR",
@@ -40,32 +44,32 @@ const modulos = [
   {
     tag: "Movimento 1",
     t: "Mentalidade de quem vende",
-    d: "Tudo começa por aqui: superar o medo de vender, assumir postura de vendedor e entender que vender é ajudar a decidir.",
+    d: "Tudo começa aqui: perder o medo de vender, assumir postura e entender que vender é ajudar alguém a decidir.",
   },
   {
     tag: "Movimento 2",
     t: "Encontrar quem compra",
-    d: "Como identificar e atrair pessoas dispostas a pagar pelo seu produto ou serviço — sem depender de sorte ou indicação.",
+    d: "Como identificar e atrair pessoas dispostas a pagar pelo seu trabalho, sem depender de sorte ou indicação.",
   },
   {
     tag: "Movimento 3",
     t: "Abordagem que abre portas",
-    d: "Scripts e modelos de conversa para o WhatsApp, telefone ou presencial. Você nunca mais trava na primeira mensagem.",
+    d: "Scripts e modelos de conversa pro WhatsApp, telefone ou presencial. Você nunca mais trava na primeira mensagem.",
   },
   {
     tag: "Movimento 4",
     t: "Despertar o interesse",
-    d: "Como posicionar a sua oferta e conduzir a conversa para que o cliente veja valor — antes de falar de preço.",
+    d: "Como posicionar a sua oferta e conduzir a conversa pra que o cliente veja valor antes de falar de preço.",
   },
   {
     tag: "Movimento 5",
     t: "Fechar sem parecer insistente",
-    d: "Técnicas de fechamento e negociação para levar o cliente à decisão com clareza, sem pressão e sem desespero.",
+    d: "Técnicas de fechamento e negociação pra levar o cliente à decisão com clareza, sem pressão e sem desespero.",
   },
   {
     tag: "Movimento 6",
     t: "Vender todo dia",
-    d: "Rotina, follow-up e recorrência: o que fazer para não depender de meses bons e manter vendas constantes.",
+    d: "Rotina, follow-up e recorrência: o que fazer pra não depender de meses bons e manter as vendas constantes.",
   },
 ];
 
@@ -87,7 +91,7 @@ const prints = [
   {
     name: "Larissa Nunes",
     role: "Sócia, agência",
-    text: "O follow-up mudou tudo. Eu perdia venda porque desistia no primeiro não. Fecho o que antes estava praticamente perdido.",
+    text: "O follow-up mudou tudo. Eu perdia venda porque desistia no primeiro não. Hoje fecho o que antes estava praticamente perdido.",
     result: "Recuperação de leads frios",
     photo: "/priscila/depoimentos/d6.jpg",
   },
@@ -104,28 +108,34 @@ const inclui = [
   "Acesso imediato às aulas do Método JFV",
   "Lives semanais com a Priscila Sinópolis",
   "Comunidade ativa + conteúdo novo toda semana",
+  "Kit de organização de vendas pronto pra usar",
+  "JFI.A, a IA que te dá dica de vendas e gestão 24h",
 ];
 
 const faq = [
   {
     q: "Preciso ter experiência com vendas?",
-    a: "Não. O Método JFV foi desenhado para funcionar do zero ao avançado. Você começa pela mentalidade e segue pelos seis movimentos, independente do seu ponto de partida.",
+    a: "Não. O Método JFV foi feito pra funcionar do zero ao avançado. Você começa pela mentalidade e avança pelos seis movimentos, no seu ritmo.",
   },
   {
     q: "Como funciona a assinatura?",
-    a: "Você paga R$ 19,90 por mês e tem acesso a aulas, lives com a Priscila, comunidade ativa e conteúdos semanais. Pode cancelar quando quiser — sem fidelidade.",
+    a: "São R$ 19,90 por mês com acesso às aulas, às lives comigo, à comunidade, ao kit de organização e ao JFI.A. Pode cancelar quando quiser, sem fidelidade.",
+  },
+  {
+    q: "O que é o JFI.A?",
+    a: "É o kit de organização de vendas com inteligência artificial que vem junto da assinatura. Ele te ajuda com dica de vendas e de gestão a qualquer hora, inclusive de madrugada.",
   },
   {
     q: "Funciona para o meu segmento?",
-    a: "Sim. O método ensina o processo de vendas, não um produto específico. Funciona para serviços, varejo, imóveis, infoprodutos, B2B, consultorias e tecnologia.",
+    a: "Sim. O que eu ensino é o processo de vendas, não um produto específico. Funciona pra serviços, varejo, imóveis, infoprodutos, B2B, consultoria e tecnologia.",
   },
   {
     q: "Em quanto tempo vejo resultado?",
-    a: "As primeiras mudanças de abordagem aparecem nas primeiras semanas. Resultados consistentes costumam aparecer entre 30 e 90 dias, dependendo da aplicação.",
+    a: "As primeiras mudanças de abordagem aparecem nas primeiras semanas. Resultado mais consistente costuma vir entre 30 e 90 dias, dependendo da aplicação.",
   },
   {
     q: "Quero mais acompanhamento, existe essa opção?",
-    a: "Sim. Além da assinatura, existem o Do Zero aos 10k (mentoria individual) e a Aceleração Comercial (para empresas). Fale com a equipe pelo WhatsApp.",
+    a: "Sim. Além da assinatura, existem o Do Zero aos 10k, que é mentoria individual, e a Aceleração Comercial, pra empresas. Fala com a equipe pelo WhatsApp.",
   },
 ];
 
@@ -142,17 +152,17 @@ export default async function Vendas3Page() {
           </span>
 
           <h1 className="v3-h1">
-            Como eu transformei <span className="v3-underline">+7 anos de vendas</span> em um
-            método que <span className="v3-hl">qualquer pessoa pode aplicar</span>
+            Como eu transformei <span className="v3-underline">+7 anos de vendas</span>{" "}
+            em um método que <span className="v3-hl">qualquer pessoa aplica</span>
           </h1>
 
           <p className="v3-p">
-            Leia com atenção: em poucos minutos você vai entender como vender todos os dias com
-            processo — <strong>sem improviso, sem depender de sorte</strong> — por menos de R$0,70
-            por dia.
+            Fica comigo aqui mais alguns minutos. Em breve você vai entender como
+            vender todo dia com processo, <strong>sem improviso e sem depender de
+            sorte</strong>, por menos de R$0,70 por dia.
           </p>
 
-          {/* Bloco visual no lugar do VSL (vídeo indisponível) */}
+          {/* Bloco visual no lugar do VSL */}
           <div className="v3-video">
             <img
               src="/priscila/palestra-bg.jpg"
@@ -191,13 +201,14 @@ export default async function Vendas3Page() {
       <section className="v3-section">
         <div className="v3-wrap" style={{ maxWidth: 720, textAlign: "center" }}>
           <h2 className="v3-h2">
-            Você não precisa <span className="v3-hl">ter talento</span>, bater de porta em porta
-            nem fazer aquele discurso constrangedor
+            Você não precisa <span className="v3-hl">ter talento</span>, bater de
+            porta em porta nem decorar aquele discurso constrangedor
           </h2>
           <p className="v3-p">
-            O que separa quem vende todo dia de quem vive no improviso não é sorte nem carisma. É
-            um <strong>método replicável</strong> — um processo com passos que qualquer pessoa
-            consegue seguir, mesmo começando do zero.
+            O que separa quem vende todo dia de quem vive no improviso não é sorte e
+            não é carisma. É ter um <strong>método replicável</strong>, com passos
+            que qualquer pessoa consegue seguir, mesmo começando do zero. Foi assim
+            comigo e é assim com os meus alunos.
           </p>
           <div className="v3-cta" style={{ marginTop: 38 }}>
             <a className="v3-btn" href={CHECKOUT} target="_blank" rel="noopener noreferrer">
@@ -208,16 +219,21 @@ export default async function Vendas3Page() {
         </div>
       </section>
 
+      {/* ============================ DIAGNÓSTICO ============================ */}
+      <section className="v3-section v3-section--alt">
+        <DiagnosticoRapido />
+      </section>
+
       {/* ============================ MÓDULOS ============================ */}
       <section className="v3-section v3-section--alt">
         <div className="v3-wrap">
           <div className="v3-section-head">
             <h2 className="v3-h2">
-              No JFV você aprende <span className="v3-hl">o que realmente funciona</span>
+              No JFV você aprende <span className="v3-hl">o que funciona de verdade</span>
             </h2>
             <p className="v3-p">
-              São aulas práticas, direto ao ponto, mostrando tudo na tela. Seis movimentos que
-              transformam vendas em algo simples e aplicável à sua realidade.
+              São aulas práticas, direto ao ponto, com eu mostrando tudo na tela.
+              Seis movimentos que deixam vendas simples e aplicáveis à sua realidade.
             </p>
           </div>
 
@@ -240,17 +256,23 @@ export default async function Vendas3Page() {
         </div>
       </section>
 
+      {/* ============================ JFI.A ============================ */}
+      <section className="v3-section">
+        <JfiADemo />
+      </section>
+
       {/* ============================ ANCORAGEM DE PREÇO ============================ */}
       <section className="v3-anchor">
         <div className="v3-wrap">
           <h2 className="v3-h2" style={{ maxWidth: 640, margin: "0 auto 18px" }}>
-            Eu poderia cobrar muito mais por isso —{" "}
+            Eu poderia cobrar muito mais por isso,{" "}
             <span className="v3-hl">e já cobrei</span>
           </h2>
           <p className="v3-p" style={{ maxWidth: 620, margin: "0 auto 30px" }}>
-            Um acompanhamento individual comigo tem outro investimento. A Aceleração Comercial para
-            empresas também. Mas eu queria que o método chegasse em quem está começando — por isso
-            a assinatura custa o preço de um cafezinho por dia.
+            Um acompanhamento individual comigo tem outro investimento. A Aceleração
+            Comercial pra empresas também. Mas eu queria que o método chegasse em
+            quem está começando, por isso a assinatura custa o preço de um cafezinho
+            por dia.
           </p>
 
           <p className="v3-price-old">R$ 297</p>
@@ -305,7 +327,7 @@ export default async function Vendas3Page() {
           <div className="v3-offer">
             <span className="v3-offer-tag">Assinatura JFV</span>
             <h2>
-              Tudo o que você precisa para vender com método — por R$19,90/mês
+              Tudo o que você precisa pra vender com método, por R$19,90/mês
             </h2>
             <p className="v3-price-sub">ou o equivalente a menos de R$0,70 por dia</p>
 
@@ -336,12 +358,12 @@ export default async function Vendas3Page() {
             <ShieldCheck /> Risco zero
           </span>
           <h2>
-            <span className="v3-hl">O risco é todo meu.</span> Se não for para você, cancele
-            quando quiser.
+            <span className="v3-hl">O risco é todo meu.</span> Se não for pra você,
+            cancele quando quiser.
           </h2>
           <p className="v3-p" style={{ maxWidth: 600, margin: "0 auto" }}>
-            Entra, assiste tudo, aplica. Se sentir que o JFV não é para você, é só cancelar a
-            assinatura — sem contrato longo, sem multa, sem climão.
+            Entra, assiste tudo, aplica. Se sentir que o JFV não é pra você, é só
+            cancelar a assinatura. Sem contrato longo, sem multa, sem climão.
           </p>
         </div>
       </section>
@@ -368,11 +390,13 @@ export default async function Vendas3Page() {
       <section className="v3-hero" style={{ paddingTop: 80, paddingBottom: 110 }}>
         <div className="v3-wrap">
           <h2 className="v3-h2" style={{ maxWidth: 680, margin: "0 auto 18px" }}>
-            Daqui a 30 dias você pode estar <span className="v3-hl">vendendo com método</span> —
-            ou na mesma tela de hoje
+            Daqui a 30 dias você pode estar{" "}
+            <span className="v3-hl">vendendo com método</span>, ou na mesma tela de
+            hoje
           </h2>
           <p className="v3-p" style={{ maxWidth: 600, margin: "0 auto 34px" }}>
-            Eu comecei exatamente de onde você está agora. A diferença foi dar o primeiro passo.
+            Eu comecei exatamente de onde você está agora. O que mudou tudo foi dar
+            o primeiro passo.
           </p>
           <div className="v3-cta">
             <a className="v3-btn" href={CHECKOUT} target="_blank" rel="noopener noreferrer">
@@ -407,8 +431,9 @@ export default async function Vendas3Page() {
             </a>
           </p>
           <p style={{ fontSize: "0.75rem", maxWidth: 640, margin: "12px auto 0" }}>
-            Este produto não garante resultados. Os depoimentos refletem experiências individuais —
-            seus resultados dependem de dedicação, constância e aplicação do método.
+            Este produto não garante resultados. Os depoimentos refletem experiências
+            individuais e seus resultados dependem de dedicação, constância e
+            aplicação do método.
           </p>
           <p>{c.footer.copyright}</p>
         </div>

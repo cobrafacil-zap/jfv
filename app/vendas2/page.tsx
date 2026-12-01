@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getLandingContent } from "@/lib/landing-content";
 import {
+  CalculadoraVendas,
+  JfiADemo,
+} from "@/components/landing/JfiInterativo";
+import {
   CheckCircle2,
   ArrowRight,
   Zap,
@@ -16,7 +20,7 @@ import "./vendas2.css";
 export const metadata: Metadata = {
   title: "Assinatura JFV por R$19,90 | Jeito Fácil de Vender",
   description:
-    "Mesmo que você esteja começando do absoluto zero. Acesse o Método JFV: aulas, lives com a Priscila, comunidade ativa e conteúdo semanal. Apenas R$19,90/mês.",
+    "Mesmo começando do zero, sua primeira venda pode sair esta semana. Aulas, lives com a Priscila, comunidade, kit de organização e o JFI.A, a IA que te ajuda 24h.",
   keywords: [
     "assinatura jfv",
     "jeito facil de vender",
@@ -27,7 +31,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Assinatura JFV por R$19,90 | Jeito Fácil de Vender",
     description:
-      "Aulas, lives, comunidade e conteúdo semanal para vender todos os dias. Apenas R$19,90/mês.",
+      "Aulas, lives, comunidade, kit de organização e o JFI.A para você vender todos os dias. Apenas R$19,90/mês.",
     url: "https://jfv.smdigtal.com/vendas2",
     siteName: "Priscila Sinópolis · Método JFV",
     locale: "pt_BR",
@@ -42,22 +46,22 @@ const numCards = [
   {
     n: "1",
     t: "Método completo, do zero ao avançado",
-    d: "Você começa pela mentalidade e avança pelos seis movimentos do JFV — mesmo que nunca tenha vendido nada na vida.",
+    d: "Você começa pela mentalidade e vai avançando pelos seis movimentos do JFV, mesmo que nunca tenha vendido nada na vida.",
   },
   {
     n: "2",
-    t: "Lives semanais com a Priscila",
-    d: "Toda semana você tira dúvidas ao vivo com quem vive de vendas há mais de 7 anos. Nada de teoria distante da realidade.",
+    t: "Lives semanais comigo",
+    d: "Toda semana eu abro espaço pra você tirar dúvida ao vivo. Nada de teoria longe da realidade, é sempre sobre o que está acontecendo na sua venda.",
   },
   {
     n: "3",
-    t: "Sua primeira venda com o método na mão",
-    d: "Scripts de abordagem e conversa prontos para você aplicar hoje no WhatsApp, no comércio ou nos seus clientes.",
+    t: "Kit de organização + JFI.A, a IA 24h",
+    d: "Um kit pronto pra organizar seus contatos, metas e follow-ups. E uma inteligência artificial que te dá dica de vendas e de gestão a qualquer hora.",
   },
   {
     n: "4",
     t: "Comunidade de quem está vendendo",
-    d: "Troque experiências todos os dias com pessoas que estão aplicando o mesmo método — e acelere junto com o grupo.",
+    d: "Você troca ideia todo dia com gente que está aplicando o mesmo método e acelera junto com o grupo.",
   },
 ];
 
@@ -86,12 +90,12 @@ const prints = [
 ];
 
 const inclui = [
-  "Aulas práticas do Método JFV — acesso imediato",
+  "Aulas práticas do Método JFV, acesso imediato",
   "Lives semanais com a Priscila Sinópolis",
-  "Comunidade ativa para trocar experiências todo dia",
-  "Scripts e modelos de abordagem prontos para usar",
-  "Conteúdo novo toda semana, para aplicar no dia seguinte",
-  "Acesso pelo celular ou computador, onde você estiver",
+  "Comunidade ativa pra trocar experiência todo dia",
+  "Kit de organização de vendas pronto pra usar",
+  "JFI.A, a IA que te dá dica de vendas e gestão 24h",
+  "Scripts e modelos de abordagem prontos",
 ];
 
 export default async function Vendas2Page() {
@@ -109,14 +113,14 @@ export default async function Vendas2Page() {
               </span>
 
               <h1 className="v2-h1">
-                Mesmo que você esteja começando do absoluto zero, a sua{" "}
+                Mesmo começando do absoluto zero, a sua{" "}
                 <em>primeira venda</em> pode sair esta semana
               </h1>
 
               <p className="v2-p">
-                Você só precisa de um celular ou computador. O resto a gente entrega pronto:{" "}
-                <strong>método, scripts, lives e comunidade</strong> para você vender todos os
-                dias sem improvisar.
+                Você só precisa de um celular. O resto eu já deixo pronto pra você:{" "}
+                <strong>método, scripts, lives, comunidade e o JFI.A</strong>, uma
+                IA que te ajuda com vendas e gestão 24h por dia.
               </p>
 
               <div style={{ marginTop: 32 }}>
@@ -130,12 +134,12 @@ export default async function Vendas2Page() {
               </div>
             </div>
 
-            {/* Visual com notificações flutuantes (substitui o vídeo da referência) */}
+            {/* Visual com notificações flutuantes */}
             <div className="v2-hero-visual">
               <img
                 className="v2-hero-photo"
                 src="/priscila/hero.jpg"
-                alt="Priscila Sinópolis — Método JFV"
+                alt="Priscila Sinópolis, Método JFV"
               />
               <div className="v2-toast v2-toast--a">
                 <span className="v2-toast-icon">
@@ -190,11 +194,11 @@ export default async function Vendas2Page() {
               <span className="v2-dot" /> O que você recebe
             </span>
             <h2 className="v2-h2">
-              Tudo pronto para você <em>sair do zero</em> e vender com método
+              Tudo pronto pra você <em>sair do zero</em> e vender com método
             </h2>
             <p className="v2-p">
-              Nada de curso que empoeira na sua estante. É conteúdo vivo, aplicado e feito para a
-              realidade de quem precisa vender todo dia.
+              Nada de curso que empoeira na estante. É conteúdo vivo, aplicado e feito
+              pra realidade de quem precisa vender todo dia.
             </p>
           </div>
 
@@ -218,6 +222,11 @@ export default async function Vendas2Page() {
             <p className="v2-btn-note">Acesso imediato após o pagamento</p>
           </div>
         </div>
+      </section>
+
+      {/* ============================ CALCULADORA ============================ */}
+      <section className="v2-section v2-section--soft">
+        <CalculadoraVendas />
       </section>
 
       {/* ============================ DEPOIMENTOS (prints) ============================ */}
@@ -261,6 +270,11 @@ export default async function Vendas2Page() {
         </div>
       </section>
 
+      {/* ============================ JFI.A ============================ */}
+      <section className="v2-section">
+        <JfiADemo />
+      </section>
+
       {/* ============================ ÁREA DE MEMBROS ============================ */}
       <section className="v2-section">
         <div className="v2-wrap">
@@ -279,8 +293,8 @@ export default async function Vendas2Page() {
                 Um plano de vendas <em>na palma da sua mão</em>
               </h2>
               <p className="v2-p">
-                Acesse pelo celular onde estiver. Tudo organizado para você não se perder e
-                começar a aplicar já na primeira aula.
+                Você acessa pelo celular onde estiver. Tudo organizado pra você não
+                se perder e começar a aplicar já na primeira aula.
               </p>
               <ul className="v2-checklist">
                 {inclui.map((item) => (
@@ -313,11 +327,12 @@ export default async function Vendas2Page() {
           </span>
           <h2>
             <em>O risco é todo meu.</em>
-            Você entra, aplica o método — e se não for para você, cancele quando quiser.
+            Você entra, aplica o método e, se não for pra você, cancele quando quiser.
           </h2>
           <p className="v2-p" style={{ maxWidth: 620, margin: "0 auto 36px" }}>
-            A assinatura é mensal e sem fidelidade: nenhum contrato longo, nenhuma multa. Se você
-            sentir que o JFV não é para você, é só cancelar. Simples assim.
+            A assinatura é mensal e sem fidelidade: nenhum contrato longo, nenhuma
+            multa. Se você sentir que o JFV não é pra você, é só cancelar. Simples
+            assim.
           </p>
           <a className="v2-btn" href={CHECKOUT} target="_blank" rel="noopener noreferrer">
             Quero começar sem risco
@@ -347,13 +362,13 @@ export default async function Vendas2Page() {
                 Priscila Sinópolis: <em>+7 anos</em> vivendo de vendas
               </h2>
               <p className="v2-p">
-                Empresária, mentora e estrategista comercial. Do vendedor de bolo ao dono de
-                agência, ela já ajudou mais de 500 clientes a venderem melhor — com atuação
-                internacional e método próprio.
+                Eu comecei vendendo bolo, montei uma agência e já ajudei mais de 500
+                clientes a vender melhor, inclusive fora do Brasil. Nada disso veio
+                de teoria, veio da prática e de errar muito antes de acertar.
               </p>
               <p className="v2-p" style={{ marginTop: 14 }}>
-                O JFV não é teoria de livro: é o processo que a Priscila usa e ensina todos os
-                dias dentro da assinatura.
+                O JFV é o processo que eu uso e que eu ensino todo dia dentro da
+                assinatura. Se eu uso, eu posso te ensinar.
               </p>
               <div className="v2-about-stats">
                 <div className="v2-about-stat">
@@ -383,11 +398,11 @@ export default async function Vendas2Page() {
         <div className="v2-wrap">
           <h2 style={{ fontSize: "clamp(1.8rem, 4vw, 2.6rem)" }}>
             <em>Comece hoje.</em>
-            Daqui a 30 dias, agradeça a si mesmo.
+            Daqui a 30 dias, você agradece a si mesmo.
           </h2>
           <p className="v2-p" style={{ maxWidth: 560, margin: "0 auto 36px" }}>
-            Tudo o que você precisa para vender com método está dentro da Assinatura JFV — por
-            menos de R$0,70 por dia.
+            Tudo o que você precisa pra vender com método está dentro da Assinatura
+            JFV, por menos de R$0,70 por dia.
           </p>
           <a className="v2-btn" href={CHECKOUT} target="_blank" rel="noopener noreferrer">
             Assinar agora por R$19,90
@@ -418,8 +433,9 @@ export default async function Vendas2Page() {
           </p>
           <p>{c.footer.copyright}</p>
           <p style={{ fontSize: "0.75rem", maxWidth: 640, margin: "12px auto 0" }}>
-            Este produto não garante resultados. Os depoimentos refletem experiências individuais —
-            seus resultados dependem de dedicação, constância e aplicação do método.
+            Este produto não garante resultados. Os depoimentos refletem experiências
+            individuais e seus resultados dependem de dedicação, constância e
+            aplicação do método.
           </p>
         </div>
       </footer>

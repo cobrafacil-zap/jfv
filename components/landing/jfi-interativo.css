@@ -1,0 +1,366 @@
+/* ============================================================
+   Componentes interativos das LPs JFV (demo JFI.A, calculadora,
+   diagnóstico). Estilo próprio para funcionar nas três páginas.
+   ============================================================ */
+
+.jfi-block {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.jfi-card {
+  background: #1c1512;
+  border: 1px solid rgba(232, 142, 88, 0.28);
+  border-radius: 20px;
+  padding: clamp(20px, 4vw, 32px);
+  color: #f4ede7;
+  font-family: inherit;
+}
+
+.jfi-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #e88e58;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.jfi-title {
+  font-size: clamp(1.35rem, 3.2vw, 1.9rem);
+  line-height: 1.25;
+  margin: 0 0 10px;
+  color: #fff;
+}
+
+.jfi-sub {
+  color: #c8b6a9;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  margin: 0 0 22px;
+}
+
+/* ---------- Chat do JFI.A ---------- */
+
+.jfi-chat {
+  background: #120d0a;
+  border: 1px solid rgba(232, 142, 88, 0.18);
+  border-radius: 16px;
+  padding: 16px;
+  min-height: 210px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.jfi-chat-row {
+  display: flex;
+}
+
+.jfi-chat-row--user {
+  justify-content: flex-end;
+}
+
+.jfi-bubble {
+  max-width: 82%;
+  padding: 12px 16px;
+  border-radius: 16px;
+  font-size: 0.93rem;
+  line-height: 1.55;
+}
+
+.jfi-bubble--user {
+  background: #e88e58;
+  color: #241407;
+  border-bottom-right-radius: 4px;
+  font-weight: 600;
+}
+
+.jfi-bubble--bot {
+  background: #241a15;
+  color: #f0e6dd;
+  border: 1px solid rgba(232, 142, 88, 0.22);
+  border-bottom-left-radius: 4px;
+  white-space: pre-line;
+}
+
+.jfi-typing {
+  display: inline-flex;
+  gap: 5px;
+  padding: 14px 16px;
+  background: #241a15;
+  border-radius: 16px;
+  border-bottom-left-radius: 4px;
+  align-self: flex-start;
+}
+
+.jfi-typing i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #e88e58;
+  animation: jfi-blink 1.1s infinite ease-in-out;
+}
+
+.jfi-typing i:nth-child(2) {
+  animation-delay: 0.18s;
+}
+
+.jfi-typing i:nth-child(3) {
+  animation-delay: 0.36s;
+}
+
+@keyframes jfi-blink {
+  0%,
+  70%,
+  100% {
+    opacity: 0.25;
+    transform: translateY(0);
+  }
+  35% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+.jfi-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.jfi-chip {
+  background: transparent;
+  border: 1px solid rgba(232, 142, 88, 0.45);
+  color: #f0d8c4;
+  border-radius: 999px;
+  padding: 10px 16px;
+  font-size: 0.86rem;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+  font-family: inherit;
+}
+
+.jfi-chip:hover {
+  background: rgba(232, 142, 88, 0.16);
+  transform: translateY(-2px);
+}
+
+.jfi-chip.is-active {
+  background: #e88e58;
+  color: #241407;
+  font-weight: 700;
+}
+
+/* ---------- Calculadora ---------- */
+
+.jfi-calc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+@media (max-width: 720px) {
+  .jfi-calc-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.jfi-field label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.88rem;
+  color: #c8b6a9;
+  margin-bottom: 10px;
+  gap: 10px;
+}
+
+.jfi-field strong {
+  color: #e88e58;
+  font-size: 1.02rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.jfi-range {
+  width: 100%;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: #33261e;
+  outline: none;
+}
+
+.jfi-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #e88e58;
+  border: 3px solid #120d0a;
+  cursor: grab;
+  box-shadow: 0 2px 10px rgba(232, 142, 88, 0.4);
+}
+
+.jfi-range::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #e88e58;
+  border: 3px solid #120d0a;
+  cursor: grab;
+}
+
+.jfi-calc-out {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+@media (max-width: 520px) {
+  .jfi-calc-out {
+    grid-template-columns: 1fr;
+  }
+}
+
+.jfi-calc-box {
+  background: #120d0a;
+  border: 1px solid rgba(232, 142, 88, 0.2);
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.jfi-calc-box small {
+  color: #b09a8b;
+  font-size: 0.78rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.jfi-calc-box strong {
+  display: block;
+  margin-top: 6px;
+  font-size: clamp(1.35rem, 3.4vw, 1.85rem);
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+
+.jfi-calc-box.is-highlight {
+  border-color: #e88e58;
+  background: rgba(232, 142, 88, 0.12);
+}
+
+.jfi-calc-box.is-highlight strong {
+  color: #e88e58;
+}
+
+.jfi-calc-note {
+  margin: 16px 0 0;
+  font-size: 0.82rem;
+  color: #b09a8b;
+  line-height: 1.6;
+}
+
+/* ---------- Diagnóstico ---------- */
+
+.jfi-checks {
+  display: grid;
+  gap: 10px;
+}
+
+.jfi-check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #120d0a;
+  border: 1px solid rgba(232, 142, 88, 0.18);
+  border-radius: 12px;
+  padding: 14px 16px;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background 0.16s ease, transform 0.16s ease;
+  font-size: 0.95rem;
+  color: #e9dcd1;
+  text-align: left;
+  width: 100%;
+  font-family: inherit;
+}
+
+.jfi-check:hover {
+  transform: translateX(3px);
+  border-color: rgba(232, 142, 88, 0.5);
+}
+
+.jfi-check.is-on {
+  border-color: #e88e58;
+  background: rgba(232, 142, 88, 0.12);
+}
+
+.jfi-check-box {
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  border-radius: 7px;
+  border: 2px solid rgba(232, 142, 88, 0.5);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #241407;
+}
+
+.jfi-check.is-on .jfi-check-box {
+  background: #e88e58;
+  border-color: #e88e58;
+}
+
+.jfi-result {
+  margin-top: 18px;
+  background: #120d0a;
+  border: 1px solid rgba(232, 142, 88, 0.35);
+  border-radius: 14px;
+  padding: 18px;
+}
+
+.jfi-result strong {
+  color: #e88e58;
+  display: block;
+  margin-bottom: 6px;
+  font-size: 1.05rem;
+}
+
+.jfi-result p {
+  margin: 0;
+  color: #dbc8ba;
+  line-height: 1.65;
+  font-size: 0.95rem;
+  white-space: pre-line;
+}
+
+.jfi-cta {
+  display: inline-block;
+  margin-top: 22px;
+  background: #e88e58;
+  color: #241407;
+  font-weight: 800;
+  font-size: 1rem;
+  padding: 15px 28px;
+  border-radius: 12px;
+  text-decoration: none;
+  transition: transform 0.16s ease, filter 0.16s ease;
+}
+
+.jfi-cta:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+}
+
+.jfi-cta-note {
+  margin: 10px 0 0;
+  font-size: 0.82rem;
+  color: #b09a8b;
+}
