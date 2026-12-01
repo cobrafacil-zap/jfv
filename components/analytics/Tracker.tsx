@@ -292,6 +292,20 @@ export function Tracker() {
       const target = event.target;
       if (!(target instanceof Element)) return;
 
+      // Intenção de compra: cliques no checkout (Kiwify ou /checkout interno)
+      // viram click_programa com program_id "checkout" para o /metricas somar.
+      const checkoutLink = target.closest<HTMLAnchorElement>(
+        'a[href*="kiwify.com"], a[href*="pay.kiwify"], a[href^="/checkout"], a[href*="/checkout?"]'
+      );
+
+      if (checkoutLink) {
+        enqueue("click_programa", {
+          program_id: "checkout",
+          program_name: "Checkout",
+        });
+        return;
+      }
+
       const whatsappLink = target.closest<HTMLAnchorElement>(
         'a[href*="wa.me"], a[href*="api.whatsapp.com"], a[href*="whatsapp.com/send"]'
       );

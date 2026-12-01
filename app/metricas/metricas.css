@@ -1,0 +1,270 @@
+.mx-page {
+  min-height: 100vh;
+  background: #15100d;
+  color: #f4ede7;
+  font-family: var(--font-inter, system-ui, -apple-system, sans-serif);
+  padding: 32px 20px 64px;
+}
+
+.mx-wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.mx-login {
+  max-width: 380px;
+  margin: 12vh auto 0;
+  background: #201812;
+  border: 1px solid #3a2c22;
+  border-radius: 16px;
+  padding: 32px;
+}
+
+.mx-login h1 {
+  font-size: 22px;
+  margin: 0 0 6px;
+}
+
+.mx-login p {
+  color: #bfaea2;
+  font-size: 14px;
+  margin: 0 0 22px;
+}
+
+.mx-input {
+  width: 100%;
+  box-sizing: border-box;
+  background: #15100d;
+  border: 1px solid #4a382c;
+  border-radius: 10px;
+  color: #f4ede7;
+  font-size: 15px;
+  padding: 12px 14px;
+  outline: none;
+}
+
+.mx-input:focus {
+  border-color: #d9743f;
+}
+
+.mx-btn {
+  width: 100%;
+  margin-top: 14px;
+  background: #d9743f;
+  color: #1b120c;
+  border: 0;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  padding: 12px 14px;
+  cursor: pointer;
+}
+
+.mx-btn:hover {
+  background: #e08a5a;
+}
+
+.mx-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.mx-error {
+  margin-top: 12px;
+  color: #ff9f8a;
+  font-size: 13px;
+}
+
+.mx-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 26px;
+}
+
+.mx-header h1 {
+  font-size: 26px;
+  margin: 0;
+}
+
+.mx-header .mx-sub {
+  color: #bfaea2;
+  font-size: 13px;
+  margin: 4px 0 0;
+}
+
+.mx-periods {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mx-period {
+  background: #201812;
+  border: 1px solid #3a2c22;
+  color: #e8ddd3;
+  border-radius: 999px;
+  font-size: 13px;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+.mx-period.is-active {
+  background: #d9743f;
+  border-color: #d9743f;
+  color: #1b120c;
+  font-weight: 700;
+}
+
+.mx-ghost {
+  background: transparent;
+  border: 1px solid #3a2c22;
+  color: #bfaea2;
+  border-radius: 999px;
+  font-size: 13px;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+.mx-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.mx-kpi {
+  background: #201812;
+  border: 1px solid #3a2c22;
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.mx-kpi .mx-label {
+  color: #bfaea2;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+
+.mx-kpi .mx-value {
+  font-size: 28px;
+  font-weight: 800;
+  margin-top: 6px;
+}
+
+.mx-kpi .mx-hint {
+  color: #8f7d70;
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+.mx-card {
+  background: #201812;
+  border: 1px solid #3a2c22;
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 22px;
+}
+
+.mx-card h2 {
+  font-size: 15px;
+  margin: 0 0 4px;
+}
+
+.mx-card .mx-desc {
+  color: #bfaea2;
+  font-size: 12px;
+  margin: 0 0 16px;
+}
+
+.mx-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.mx-table th {
+  text-align: left;
+  color: #bfaea2;
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 8px 10px;
+  border-bottom: 1px solid #3a2c22;
+}
+
+.mx-table td {
+  padding: 10px;
+  border-bottom: 1px solid #2b211a;
+}
+
+.mx-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.mx-table .mx-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.mx-table th.mx-num {
+  text-align: right;
+}
+
+.mx-bar {
+  height: 12px;
+  border-radius: 999px;
+  background: #d9743f;
+  min-width: 4px;
+}
+
+.mx-bar-track {
+  height: 12px;
+  border-radius: 999px;
+  background: #2b211a;
+  overflow: hidden;
+}
+
+.mx-funnel {
+  display: grid;
+  gap: 14px;
+}
+
+.mx-funnel-row {
+  display: grid;
+  grid-template-columns: 160px 1fr 90px;
+  gap: 12px;
+  align-items: center;
+  font-size: 13px;
+}
+
+.mx-funnel-row .mx-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.mx-empty {
+  color: #8f7d70;
+  font-size: 13px;
+  padding: 14px 0;
+}
+
+.mx-updated {
+  color: #8f7d70;
+  font-size: 11px;
+  margin-top: 8px;
+}
+
+@media (max-width: 640px) {
+  .mx-funnel-row {
+    grid-template-columns: 110px 1fr 70px;
+  }
+
+  .mx-header h1 {
+    font-size: 21px;
+  }
+}
