@@ -128,6 +128,171 @@ export function JfiADemo() {
 }
 
 /* ============================================================
+   Kit de ferramentas: CRM, organização pessoal de KPIs e
+   gerador de contratos, com abas e uma prévia de cada um.
+   ============================================================ */
+
+const ferramentas = [
+  {
+    id: "crm",
+    nome: "CRM simples",
+    titulo: "Nenhum cliente some mais no meio do caminho",
+    texto:
+      "Um CRM leve, feito pra quem vende todo dia. Você cadastra o contato, acompanha pelo funil e sabe exatamente em que etapa está cada negociação.",
+    itens: [
+      "Funil visual com as etapas da sua venda",
+      "Lembrete de follow-up pra ninguém ficar pra trás",
+      "Histórico de cada conversa em um lugar só",
+    ],
+  },
+  {
+    id: "kpis",
+    nome: "Organização de KPIs",
+    titulo: "Seus números pessoais, organizados sem esforço",
+    texto:
+      "Eu prego que vender é processo, e processo se mede. Aqui você acompanha os seus próprios indicadores e vê onde está acertando e onde precisa ajustar.",
+    itens: [
+      "Acompanhe contatos, propostas e fechamentos",
+      "Taxa de conversão calculada pra você",
+      "Visão do mês pra saber onde focar amanhã",
+    ],
+  },
+  {
+    id: "contratos",
+    nome: "Gerador de contratos",
+    titulo: "Contrato pronto em minutos",
+    texto:
+      "Modelos de contrato prontos pra você preencher e enviar com cara de gente grande. Menos burocracia e mais venda fechada com segurança.",
+    itens: [
+      "Modelos prontos pra serviços e vendas",
+      "Preenchimento rápido, sem advogado",
+      "Visual profissional que passa confiança",
+    ],
+  },
+];
+
+export function KitFerramentas() {
+  const [ativa, setAtiva] = useState("crm");
+  const ferramenta = ferramentas.find((f) => f.id === ativa) ?? ferramentas[0];
+
+  return (
+    <div className="jfi-block">
+      <div className="jfi-card">
+        <span className="jfi-eyebrow">Kit de ferramentas</span>
+        <h2 className="jfi-title">
+          Ferramentas prontas pra organizar a sua operação
+        </h2>
+        <p className="jfi-sub">
+          Além das aulas e do JFI.A, você recebe um kit de ferramentas pra colocar
+          ordem na sua rotina de vendas. Clica em cada uma pra conhecer:
+        </p>
+
+        <div className="jfi-tabs" role="tablist">
+          {ferramentas.map((f) => (
+            <button
+              key={f.id}
+              type="button"
+              role="tab"
+              aria-selected={ativa === f.id}
+              className={`jfi-tab ${ativa === f.id ? "is-active" : ""}`}
+              onClick={() => setAtiva(f.id)}
+            >
+              {f.nome}
+            </button>
+          ))}
+        </div>
+
+        <div className="jfi-tool">
+          <div>
+            <h3>{ferramenta.titulo}</h3>
+            <p>{ferramenta.texto}</p>
+            <ul>
+              {ferramenta.itens.map((item) => (
+                <li key={item}>
+                  <Check size={16} />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="jfi-visual" aria-hidden>
+            <div className="jfi-visual-head">
+              <span>{ferramenta.nome}</span>
+              <span>
+                <i className="jfi-visual-dot" />
+              </span>
+            </div>
+
+            {ferramenta.id === "crm" && (
+              <div className="jfi-pipe">
+                <div className="jfi-pipe-col">
+                  Novo contato
+                  <div className="jfi-pipe-card">Marina · indicação</div>
+                  <div className="jfi-pipe-card">Loja do Zé</div>
+                </div>
+                <div className="jfi-pipe-col">
+                  Em conversa
+                  <div className="jfi-pipe-card">Bruno · orçamento</div>
+                </div>
+                <div className="jfi-pipe-col">
+                  Fechado
+                  <div className="jfi-pipe-card">Camila · aprovado</div>
+                </div>
+              </div>
+            )}
+
+            {ferramenta.id === "kpis" && (
+              <div className="jfi-goal">
+                <div className="jfi-goal-row">
+                  <span>Contatos feitos</span>
+                  <strong>42 de 60</strong>
+                </div>
+                <div className="jfi-goal-bar">
+                  <div className="jfi-goal-fill" style={{ width: "70%" }} />
+                </div>
+                <div className="jfi-goal-row" style={{ marginTop: 14 }}>
+                  <span>Propostas enviadas</span>
+                  <strong>11 de 15</strong>
+                </div>
+                <div className="jfi-goal-bar">
+                  <div className="jfi-goal-fill" style={{ width: "73%" }} />
+                </div>
+                <div className="jfi-goal-row" style={{ marginTop: 14 }}>
+                  <span>Taxa de conversão</span>
+                  <strong>18%</strong>
+                </div>
+                <div className="jfi-goal-bar">
+                  <div className="jfi-goal-fill" style={{ width: "62%" }} />
+                </div>
+              </div>
+            )}
+
+            {ferramenta.id === "contratos" && (
+              <div className="jfi-doc">
+                <div className="jfi-doc-line w-50" />
+                <div className="jfi-doc-line w-90" />
+                <div className="jfi-doc-line w-70" />
+                <div className="jfi-doc-line w-90" />
+                <div className="jfi-doc-line w-70" />
+                <span className="jfi-doc-btn">Gerar contrato</span>
+              </div>
+            )}
+          </div>
+        </div>
+
+        <a className="jfi-cta" href={CHECKOUT} target="_blank" rel="noopener noreferrer">
+          Quero essas ferramentas comigo
+        </a>
+        <p className="jfi-cta-note">
+          Tudo incluído na Assinatura JFV por R$19,90/mês
+        </p>
+      </div>
+    </div>
+  );
+}
+
+/* ============================================================
    Calculadora: quanto está entrando hoje e quanto pode entrar
    quando a conversão melhora com método.
    ============================================================ */
